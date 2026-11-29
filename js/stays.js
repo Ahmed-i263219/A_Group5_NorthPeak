@@ -325,12 +325,21 @@ function renderHotels() {
       const accessText = winterCaution
         ? `Winter advisory: ${hotel.accessNote}`
         : hotel.accessNote;
+      const detailsParams = new URLSearchParams({ id: hotel.id });
+      if (dateState.valid) {
+        detailsParams.set("checkin", dateState.checkinVal);
+        detailsParams.set("checkout", dateState.checkoutVal);
+      }
+      detailsParams.set("guests", String(guestCount));
+      const detailsUrl = `hotel-details.html?${detailsParams.toString()}`;
 
       return `
         <div class="col-12 col-md-6 col-lg-4">
           <article class="hotel-card">
             <div class="hotel-media">
-              <img src="${hotel.image}" alt="${hotel.name} in ${hotel.destinationLabel}" loading="lazy" />
+              <a href="${detailsUrl}" class="hotel-media-link" aria-label="View details for ${hotel.name}">
+                <img src="${hotel.image}" alt="${hotel.name} in ${hotel.destinationLabel}" loading="lazy" />
+              </a>
               <span class="hotel-dest-badge">${hotel.destinationLabel} &bull; Up to ${hotel.maxGuests} guests</span>
               <button
                 type="button"
@@ -349,7 +358,7 @@ function renderHotels() {
                 <span class="hotel-rating">${hotel.rating.toFixed(1)} &#9733; (${hotel.reviews})</span>
               </div>
 
-              <h3 class="hotel-title">${hotel.name}</h3>
+              <h3 class="hotel-title"><a href="${detailsUrl}">${hotel.name}</a></h3>
               <p class="hotel-summary">${hotel.summary}</p>
 
               <div class="hotel-tags">
@@ -366,7 +375,7 @@ function renderHotels() {
                   <span>per night</span>
                   ${totalStayLine}
                 </div>
-                <a href="hotel-details.html?id=${encodeURIComponent(hotel.id)}" class="btn-view-details">
+                <a href="${detailsUrl}" class="btn-view-details">
                   View Details &rarr;
                 </a>
               </div>
