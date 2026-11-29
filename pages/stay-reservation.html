@@ -429,15 +429,19 @@
 
               <!-- Dynamic Additional Guests Section -->
               <div id="additionalGuestsSection" class="np-additional-guests-box mt-4 pt-3 border-top">
-                <div class="d-flex align-items-center justify-content-between mb-2">
-                  <h3 class="np-subheading m-0">Accompanying Guests Names</h3>
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+                  <div class="d-flex align-items-center gap-2">
+                    <h3 class="np-subheading m-0">Accompanying Guests Names</h3>
+                    <span id="guestSlotsBadge" class="np-guest-slots-badge">0 / 0 Slots</span>
+                  </div>
                   <button type="button" id="btnAddGuestField" class="np-btn np-btn-secondary np-btn-sm">
                     + Add Guest Field
                   </button>
                 </div>
-                <p class="text-muted small mb-3">
+                <p class="text-muted small mb-2">
                   Please specify names for security register & hotel mountain check-in logs.
                 </p>
+                <div id="guestSlotNotice" class="np-guest-slot-notice mb-3" aria-live="polite"></div>
 
                 <div id="additionalGuestsContainer" class="np-guests-dynamic-list">
                   <!-- Dynamically populated by JS based on guests count or add/remove buttons -->

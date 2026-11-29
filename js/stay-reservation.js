@@ -75,6 +75,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const specialRequests = document.getElementById("specialRequests");
   const additionalGuestsContainer = document.getElementById("additionalGuestsContainer");
   const btnAddGuestField = document.getElementById("btnAddGuestField");
+  const guestSlotsBadge = document.getElementById("guestSlotsBadge");
+  const guestSlotNotice = document.getElementById("guestSlotNotice");
   const step2ValidationAlert = document.getElementById("step2ValidationAlert");
 
   // Step 2 Inline Field Errors
@@ -387,28 +389,82 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // =========================================================================
   // 6. Dynamic Additional Guest Fields Management (Step 2)
+  // Dynamically adjusts to available slots and strictly prevents adding more
+  // guest details than the available guest count (totalGuests - 1)
   // =========================================================================
 
   function syncAdditionalGuestsList() {
-    const totalG = state.totalGuests;
-    const needed = Math.max(0, totalG - 1);
+    const maxAdditional = Math.max(0, state.totalGuests - 1);
 
-    // Current names in state
-    while (state.additionalGuests.length < needed) {
-      state.additionalGuests.push("");
-    }
-    if (state.additionalGuests.length > needed && needed >= 0) {
-      // Keep existing entries if user added them, but ensure at least 'needed'
+    // If existing entries exceed max allowed for the current party size, trim them
+    if (state.additionalGuests.length > maxAdditional) {
+      state.additionalGuests = state.additionalGuests.slice(0, maxAdditional);
+    } else {
+      // Auto-expand so each available guest slot has an input field ready
+      while (state.additionalGuests.length < maxAdditional) {
+        state.additionalGuests.push("");
+      }
     }
 
     renderAdditionalGuestInputs();
   }
 
   function renderAdditionalGuestInputs() {
-    if (state.additionalGuests.length === 0) {
+    const maxAdditional = Math.max(0, state.totalGuests - 1);
+    const currentCount = state.additionalGuests.length;
+
+    // Update guest slots counter badge
+    if (guestSlotsBadge) {
+      if (maxAdditional === 0) {
+        guestSlotsBadge.textContent = "Solo Traveler";
+        guestSlotsBadge.className = "np-guest-slots-badge";
+      } else {
+        guestSlotsBadge.textContent = `${currentCount} / ${maxAdditional} Slots`;
+        guestSlotsBadge.className = `np-guest-slots-badge ${currentCount >= maxAdditional ? "slots-full" : ""}`;
+      }
+    }
+
+    // Strictly disable button if slots are full or solo traveler
+    if (btnAddGuestField) {
+      if (currentCount >= maxAdditional) {
+        btnAddGuestField.disabled = true;
+        btnAddGuestField.setAttribute("aria-disabled", "true");
+        btnAddGuestField.title = maxAdditional === 0
+          ? "Party size is 1 guest (Lead guest details above)"
+          : `All ${maxAdditional} available guest slots have been allocated`;
+      } else {
+        btnAddGuestField.disabled = false;
+        btnAddGuestField.removeAttribute("aria-disabled");
+        const remaining = maxAdditional - currentCount;
+        btnAddGuestField.title = `Add another guest (${remaining} remaining)`;
+      }
+    }
+
+    // Dynamic slot status message
+    if (guestSlotNotice) {
+      if (maxAdditional === 0) {
+        guestSlotNotice.innerHTML = `
+          <span class="text-muted">ℹ️ <strong>Solo Traveler:</strong> Your party size is 1 guest. Lead guest details above are sufficient; no additional guest slots available.</span>
+        `;
+      } else if (currentCount >= maxAdditional) {
+        guestSlotNotice.innerHTML = `
+          <span class="text-success fw-semibold">✓ All ${maxAdditional} accompanying guest slot(s) for your party of ${state.totalGuests} have been allocated. No further guest details can be added.</span>
+        `;
+      } else {
+        const rem = maxAdditional - currentCount;
+        guestSlotNotice.innerHTML = `
+          <span class="text-primary">ℹ️ <strong>${rem}</strong> guest slot${rem > 1 ? "s" : ""} remaining for your party of ${state.totalGuests}.</span>
+        `;
+      }
+    }
+
+    // Empty list container render
+    if (currentCount === 0) {
       additionalGuestsContainer.innerHTML = `
-        <div class="text-muted small p-2 text-center border rounded bg-white">
-          No additional guests (Party size is 1). Use "+ Add Guest Field" if you wish to record another party member.
+        <div class="text-muted small p-3 text-center border rounded bg-white">
+          ${maxAdditional === 0
+            ? "Party size is 1 guest (Lead Guest). No additional guest details required."
+            : `All accompanying guest slots have been removed. Click <strong>+ Add Guest Field</strong> above to add up to ${maxAdditional} guest(s).`}
         </div>
       `;
       return;
@@ -418,8 +474,8 @@ document.addEventListener("DOMContentLoaded", () => {
       .map((name, idx) => `
         <div class="np-guest-row" data-index="${idx}">
           <span class="np-guest-label">Guest #${idx + 2} Full Name:</span>
-          <input type="text" class="np-input np-guest-input" placeholder="e.g. Ayesha Farooq" value="${escapeHTML(name)}" data-index="${idx}" aria-label="Guest ${idx + 2} Full Name" />
-          <button type="button" class="np-guest-remove-btn remove-guest-btn" data-index="${idx}" title="Remove this guest field" aria-label="Remove guest ${idx + 2}">
+          <input type="text" class="np-input np-guest-input" placeholder="e.g. Ayesha Farooq" value="${escapeHTML(name)}" data-index="${idx}" aria-label="Guest ${idx + 2} Full Name" maxlength="100" />
+          <button type="button" class="np-guest-remove-btn remove-guest-btn" data-index="${idx}" title="Remove guest #${idx + 2}" aria-label="Remove guest ${idx + 2}">
             ✕
           </button>
         </div>
@@ -431,6 +487,7 @@ document.addEventListener("DOMContentLoaded", () => {
       inp.addEventListener("input", (e) => {
         const index = parseInt(e.target.dataset.index, 10);
         state.additionalGuests[index] = e.target.value;
+        inp.classList.remove("is-invalid");
       });
     });
 
@@ -446,6 +503,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (btnAddGuestField) {
     btnAddGuestField.addEventListener("click", () => {
+      const maxAdditional = Math.max(0, state.totalGuests - 1);
+      // Strictly prevent adding more guest details than there are guests available
+      if (state.additionalGuests.length >= maxAdditional) {
+        return;
+      }
       state.additionalGuests.push("");
       renderAdditionalGuestInputs();
     });
@@ -691,6 +753,25 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
+    // 5. Additional Guests Validation (Do not allow more than available slots)
+    const maxAdditional = Math.max(0, state.totalGuests - 1);
+    const guestInputs = additionalGuestsContainer.querySelectorAll(".np-guest-input");
+
+    if (guestInputs.length > maxAdditional) {
+      errorsList.push(`You cannot enter details for more guests than your party size allows (Maximum ${maxAdditional} additional guest${maxAdditional !== 1 ? "s" : ""}).`);
+      hasErrors = true;
+    }
+
+    guestInputs.forEach((inp, idx) => {
+      if (!inp.value.trim()) {
+        inp.classList.add("is-invalid");
+        errorsList.push(`Please provide the full name for Guest #${idx + 2}, or remove the slot.`);
+        hasErrors = true;
+      } else {
+        inp.classList.remove("is-invalid");
+      }
+    });
+
     if (hasErrors) {
       step2ValidationAlert.classList.remove("d-none");
       step2ValidationAlert.innerHTML = `<strong>Please fix the errors below:</strong><ul class="mb-0 mt-1 ps-3">${errorsList.map((e) => `<li>${e}</li>`).join("")}</ul>`;
@@ -711,9 +792,9 @@ document.addEventListener("DOMContentLoaded", () => {
       specialRequests: specialRequests.value.trim()
     };
 
-    // Gather additional guest names
-    const guestInputs = additionalGuestsContainer.querySelectorAll(".np-guest-input");
+    // Gather additional guest names (strictly capped at maxAdditional)
     state.additionalGuests = Array.from(guestInputs)
+      .slice(0, maxAdditional)
       .map((i) => i.value.trim())
       .filter((n) => n.length > 0);
 
@@ -942,6 +1023,7 @@ document.addEventListener("DOMContentLoaded", () => {
     extraBed.checked = false;
     state.extras = { breakfast: false, airportPickup: false, extraBed: false };
     state.additionalGuests = [];
+    syncAdditionalGuestsList();
     setStep(1);
     updateSidebarPricing();
   });

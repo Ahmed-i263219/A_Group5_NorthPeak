@@ -359,6 +359,39 @@
 }
 
 /* 6. Step 2: Dynamic Additional Guests */
+.np-guest-slots-badge {
+  background-color: #e2e8f0;
+  color: var(--np-navy-deep);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--np-radius-pill);
+  border: 1px solid var(--np-border-light);
+}
+
+.np-guest-slots-badge.slots-full {
+  background-color: var(--np-green-pale);
+  color: var(--np-green-forest);
+  border-color: var(--np-green-border);
+}
+
+.np-guest-slot-notice {
+  font-size: 0.84rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--np-radius-sm);
+  background-color: #f8fafc;
+  border: 1px solid var(--np-border-light);
+}
+
+.np-btn:disabled,
+.np-btn[disabled],
+.np-btn.disabled {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+  box-shadow: none !important;
+}
+
 .np-guests-dynamic-list {
   display: flex;
   flex-direction: column;
