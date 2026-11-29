@@ -457,26 +457,41 @@ function calculateStayTotal(hotel, room, checkin, checkout, guests = 2, extras =
   // Extras calculation
   const extrasBreakdown = [];
   let extrasTotal = 0;
+  const guestCount = Number(guests) || 2;
 
-  if (extras.airportShuttle) {
+  // Airport Transfer / Pickup
+  if (extras.airportPickup || extras.airportShuttle) {
     const cost = 5500; // Flat one-time private 4x4 / airport pickup
     extrasTotal += cost;
-    extrasBreakdown.push({ name: "Dedicated 4x4 / Airport Transfer", price: cost });
+    extrasBreakdown.push({ name: "Dedicated 4x4 / Airport Pickup", price: cost });
   }
 
+  // Breakfast buffet (or legacy mealPlan)
+  if (extras.breakfast) {
+    const cost = 1500 * guestCount * nights; // Daily traditional organic breakfast buffet
+    extrasTotal += cost;
+    extrasBreakdown.push({ name: `Organic Mountain Breakfast (${guestCount} guests x ${nights} nights)`, price: cost });
+  } else if (extras.mealPlan) {
+    const cost = 1800 * guestCount * nights; // Daily traditional breakfast & dinner
+    extrasTotal += cost;
+    extrasBreakdown.push({ name: `Daily Half-Board Meals (${guestCount} guests x ${nights} nights)`, price: cost });
+  }
+
+  // Extra rollaway bed & bedding
+  if (extras.extraBed) {
+    const cost = 3000 * nights; // Per night extra rollaway bed
+    extrasTotal += cost;
+    extrasBreakdown.push({ name: `Rollaway Extra Bed & Quilt (${nights} nights)`, price: cost });
+  }
+
+  // Wood stove heater (if selected)
   if (extras.firewoodHeater) {
     const cost = 2500 * nights; // Per night wood heater / bukhari crate
     extrasTotal += cost;
     extrasBreakdown.push({ name: `Wood Stove Bukhari Fuel (${nights} nights)`, price: cost });
   }
 
-  if (extras.mealPlan) {
-    const guestCount = Number(guests) || 2;
-    const cost = 1800 * guestCount * nights; // Daily traditional breakfast & dinner
-    extrasTotal += cost;
-    extrasBreakdown.push({ name: `Daily Half-Board Meals (${guestCount} guests x ${nights} nights)`, price: cost });
-  }
-
+  // Mountain trek guide (if selected)
   if (extras.guidedTrek) {
     const cost = 6000; // Local certified mountain guide per excursion
     extrasTotal += cost;
