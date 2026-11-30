@@ -1,0 +1,1975 @@
+Complete write-up and source code
+Contents
+- Part 1 - The first build: three responsive pages (what I made and how it is laid out)
+- Part 2 - Checking the build against the assignment rules
+- Part 3 - Adding the JavaScript and the required folder structure
+- Part 4 - Source code: styles.css, index.html, destinations.html, tour-details.html
+Part 1: The first build
+I built a responsive three-page NorthPeak Tours website for Member 1, following the blue, white and
+green layout from the screenshots. The HTML and CSS are kept in separate files so they are easy to
+read and edit.
+Files in the first version
+- styles.css - the shared responsive stylesheet. It covers desktop, tablet (up to 992px) and mobile (up
+to 768px), plus a mobile hamburger menu that works with CSS only.
+- index.html (Page 1, Home) - a hero section with a blue-to-green gradient and a mountain graphic, a
+floating search card with three dropdowns, four stat cards, three numbered feature cards (01 to 03),
+and a dark navy footer.
+- destinations.html (Page 2, Featured Destinations) - region filter pills, six responsive valley cards
+with custom SVG mountain art, and a scrollable season comparison table.
+- tour-details.html (Page 3, Tour Details) - a specs strip, a seven-day numbered itinerary, included
+and excluded boxes, an altitude safety advisory, and a sticky booking sidebar.
+To preview all four files together, open the project folder as your workspace in your editor.
+Part 2: Checking the build against the assignment
+Short answer: partly. The layout, responsiveness and technology rules were already met, but the folder
+structure and the JavaScript and feature requirements were not.
+What already followed the rules
+- Three pages for Member 1: Home, Featured Destinations and Tour Details.
+- Allowed tech only: semantic HTML5 (header, nav, main, section, article, aside, footer) and plain
+CSS3 with Flexbox and Grid. No React, Vue, jQuery or other banned frameworks.
+- Responsive design: desktop, tablet and mobile layouts, and a mobile menu toggle.
+- Realistic theme content: no lorem ipsum, and it fits Theme #24, the Northern Pakistan tour
+company.
+What was missing
+NorthPeak Tours - Member 1 (full write-up and code) Page 2
+Folder structure (Phase 5 and Part 2). The assignment wants index.html at the root, with separate
+pages/, css/, js/ and images/ folders. At that point all four files sat in one folder and there was no js/ or
+images/ folder. The fix was to move destinations.html and tour-details.html into pages/, move styles.css
+into css/, add a js/ folder with vanilla JavaScript, and update the relative links (for example
+../css/styles.css and ../index.html).
+Feature categories and depth (15 marks). With no JavaScript yet, several mandatory categories were
+missing:
+- Data and Display (missing): the destination cards and the comparison table were hardcoded in
+HTML. They should be rendered from a JavaScript array, with live search, valley and season
+filtering, sorting, and a 'no results found' case.
+- Forms and Input (incomplete): the booking form only used basic required attributes. It needs live
+validation with clear inline errors, such as an invalid Pakistani phone number, an empty name, or a
+missing selection.
+- State and Memory (missing): nothing used localStorage yet. Ideas: saving favourite destinations
+across pages, carrying search filters from the home page to the destinations page, or saving a
+confirmed booking.
+- Interaction (minimal): it needed more than the mobile menu, such as an accordion for the
+seven-day itinerary, a saved trips pop-up, or a confirmation modal after submitting the form.
+- Logic and Calculation (missing): the PKR 68,500 summary was static text. It needs a calculator
+that reacts to the accommodation tier, number of travelers and student discount codes, including
+invalid code handling.
+- Responsive and Accessible (mostly done): only minor polish was left, like :focus-visible outlines
+and aria-expanded and aria-live attributes.
+Group and prototype reminders (not code)
+- The final code has to match my own hand-drawn paper prototypes and the changes listed in the
+change table of Prototype_and_Feedback_Report.pdf.
+- The shared header and footer need relative links to the other group members' pages inside pages/.
+- If I add real photos or AI-generated images in images/, the footer must say which tool was used (for
+example, 'Images on this website were generated using [Tool Name]').
+- Commit on at least three different days, with a minimum of five commits and one reviewed pull
+request on my roll-number branch, and export my Antigravity session logs into docs/ai-logs/ under
+my roll number.
+Part 3: Adding JavaScript and the folder structure
+After that check I added the mandatory vanilla JavaScript and reorganised everything into the required
+structure, keeping the exact same blue, white and green layout. The finished project is in the abcd
+folder.
+Project structure
+- index.html - the Home page, at the root as required.
+NorthPeak Tours - Member 1 (full write-up and code) Page 3
+- pages/destinations.html - Featured Destinations.
+- pages/tour-details.html - Tour Details and booking.
+- css/styles.css - the shared responsive CSS, with the layout preserved.
+- js/main.js - a single vanilla JavaScript file for all six feature categories.
+- images/logo.svg - the NorthPeak Tours logo.
+The six feature categories
+1. Data and Display
+The Destinations page now builds all six valley cards and the Valley Season and Route Matrix table
+from a DESTINATIONS array in js/main.js. It supports region filter pills (All Valleys, Gilgit-Baltistan,
+Khyber Pakhtunkhwa), a live search box, a season dropdown, and sorting by price or rating. When
+nothing matches, it shows 'No matching destinations found' with a Reset All Filters button. The Tour
+Details page loads whichever valley you clicked through ?tour=<id>, and the itinerary comes from an
+ITINERARY_DAYS array.
+2. Forms and Input
+The reservation form checks Full Name (at least three letters) and the Pakistani phone number (+92
+3XX XXXXXXX or 03XX XXXXXXX) while you type and again on submit. Problems appear as inline
+messages under the field instead of browser pop-ups.
+3. State and Memory (localStorage)
+- Saved trips shortlist: clicking Save on a destination card stores it under northpeak_saved_trips and
+updates the Saved counter in the header on all three pages, including after a reload.
+- Search preferences: the valley, season and group size picked on the home page are stored under
+northpeak_search_prefs and carry over to the other pages.
+- Last booking: a confirmed reservation request is stored under northpeak_last_booking and shown
+below the form when you return.
+4. Interaction
+- Saved trips modal: reachable from the header on every page. You can view, jump to or remove
+saved valleys, and it shows a message when the list is empty.
+- Itinerary accordion: each numbered day card (01 to 07) opens and closes to show extra notes, with
+an Expand All / Collapse All button.
+- Confirmation modal: opens after a valid booking and shows a generated reference number like
+NP-XXXXXX.
+5. Logic and Calculation
+The booking summary updates live as you change the accommodation tier (Standard Quad, or Deluxe
+Twin at an extra PKR 8,500 per person), the number of travelers (1 to 15, with invalid input corrected
+safely) and the promo code. STUDENT10 gives 10% off and FAMILY5 gives 5% off, and invalid or
+empty codes show a proper message.
+6. Responsive and Accessible
+NorthPeak Tours - Member 1 (full write-up and code) Page 4
+The mobile menu is toggled by JavaScript and uses aria-expanded. Status areas use aria-live="polite",
+buttons and links get visible :focus-visible outlines, and pressing Escape closes any open modal.
+Feature table
+Feature Category Page
+Cards, search, filter, sort, no-results state Data and Display Destinations
+Season and route table from data Data and Display Destinations
+Booking form with live validation Forms and Input Tour Details
+Saved trips and search preferences State and Memory All pages
+Last booking saved State and Memory Tour Details
+Itinerary accordion, saved trips modal, confirmation
+modal
+Interaction Tour Details / All
+Live PKR quote with promo codes Logic and Calculation Tour Details
+Mobile menu, aria-live, focus outlines, Escape to close Responsive and Accessible All pages
+NorthPeak Tours - Member 1 (full write-up and code) Page 5
+Part 4: Source code
+This section holds the full code of the first build (the four files from Part 1), exactly as it was written.
+Note: the final abcd version (pages/ folder, css/, and js/main.js with the features from Part 3) was
+created in a separate workspace and its code was not shown in this chat, so it is not reproduced here.
+styles.css (shared stylesheet)
+/* ==========================================================================
+ NorthPeak Tours — Blue, White & Green Responsive Design System
+ Shared Stylesheet for Member 1 Pages:
+ 1. index.html (Home)
+ 2. destinations.html (Featured Destinations)
+ 3. tour-details.html (Tour Details)
+ ========================================================================== */
+:root {
+ /* Core Palette (Blue, White & Green) */
+ --blue-900: #0b2545;
+ --blue-800: #0f4c81;
+ --blue-700: #155e9c;
+ --blue-100: #e0f0fc;
+ --blue-50: #f0f7ff;
+ --green-800: #14532d;
+ --green-700: #166534;
+ --green-600: #15803d;
+ --green-500: #22c55e;
+ --green-400: #34d399;
+ --green-100: #dcfce7;
+ --green-50: #ecfdf5;
+ --navy-950: #0b1528;
+ --navy-900: #111c33;
+ --navy-800: #1e293b;
+ --white: #ffffff;
+ --slate-50: #f8fafc;
+ --slate-200: #e2e8f0;
+ --slate-300: #cbd5e1;
+ --slate-500: #64748b;
+ --slate-600: #475569;
+ --slate-800: #1e293b;
+ /* Layout & Elevation */
+ --container-max: 1180px;
+ --radius-sm: 8px;
+ --radius-md: 12px;
+ --radius-lg: 16px;
+ --radius-pill: 999radius-pill: 999px;
+ --shadow-sm: 0 4px 12px rgba(11, 37, 69, 0.06);
+ --shadow-md: 0 10px 28px rgba(11, 37, 69, 0.1);
+ --shadow-lg: 0 18px 40px rgba(11, 37, 69, 0.16);
+}
+/* Reset & Base */
+*,
+*::before,
+*::after {
+ box-sizing: border-box;
+ margin: 0;
+ padding: 0;
+}
+html {
+ scroll-behavior: smooth;
+}
+body {
+ font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+ color: var(--slate-800);
+ background-color: var(--white);
+ line-height: 1.6;
+ -webkit-font-smoothing: antialiased;
+}
+a {
+ color: inherit;
+ text-decoration: none;
+}
+ul {
+ list-style: none;
+}
+img,
+svg {
+ display: block;
+ max-width: 100%;
+}
+.container {
+ width: 100%;
+ max-width: var(--container-max);
+ margin: 0 auto;
+NorthPeak Tours - Member 1 (full write-up and code) Page 6
+ padding: 0 20px;
+}
+/* ==========================================================================
+ Header & Responsive Navigation (Pure CSS Toggle)
+ ========================================================================== */
+.site-header {
+ background-color: var(--navy-950);
+ color: var(--white);
+ position: sticky;
+ top: 0;
+ z-index: 100;
+ border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.nav-wrapper {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ min-height: 70px;
+ gap: 16px;
+ flex-wrap: wrap;
+}
+.brand-logo {
+ display: inline-flex;
+ align-items: center;
+ gap: 10px;
+ font-size: 1.25rem;
+ font-weight: 700;
+ letter-spacing: -0.02em;
+}
+.brand-logo .brand-accent {
+ color: var(--green-400);
+}
+.nav-toggle {
+ display: none;
+}
+.nav-toggle-label {
+ display: none;
+ cursor: pointer;
+ padding: 8px 10px;
+ border: 1px solid rgba(255, 255, 255, 0.2);
+ border-radius: var(--radius-sm);
+ color: var(--white);
+ font-size: 0.9rem;
+ font-weight: 600;
+}
+.nav-menu {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+}
+.nav-link {
+ padding: 8px 14px;
+ border-radius: var(--radius-sm);
+ font-size: 0.94rem;
+ font-weight: 500;
+ color: var(--slate-300);
+ transition: background-color 0.2s ease, color 0.2s ease;
+}
+.nav-link:hover {
+ background-color: rgba(255, 255, 255, 0.08);
+ color: var(--white);
+}
+.nav-link.active {
+ background-color: var(--blue-800);
+ color: var(--white);
+}
+.nav-cta {
+ background-color: var(--green-700);
+ color: var(--white);
+ padding: 9px 16px;
+ border-radius: var(--radius-sm);
+ font-size: 0.9rem;
+ font-weight: 600;
+ transition: background-color 0.2s ease;
+}
+.nav-cta:hover {
+ background-color: var(--green-600);
+}
+/* ==========================================================================
+ Buttons & Badges
+ ========================================================================== */
+.btn {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 8px;
+ padding: 12px 22px;
+ border-radius: var(--radius-sm);
+ font-size: 0.95rem;
+NorthPeak Tours - Member 1 (full write-up and code) Page 7
+ font-weight: 600;
+ border: none;
+ cursor: pointer;
+ transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.btn:hover {
+ transform: translateY(-1px);
+}
+.btn-green {
+ background-color: var(--green-700);
+ color: var(--white);
+}
+.btn-green:hover {
+ background-color: var(--green-600);
+ box-shadow: 0 6px 18px rgba(22, 101, 52, 0.28);
+}
+.btn-blue {
+ background-color: var(--blue-800);
+ color: var(--white);
+}
+.btn-blue:hover {
+ background-color: var(--blue-700);
+ box-shadow: 0 6px 18px rgba(15, 76, 129, 0.25);
+}
+.btn-outline {
+ background-color: var(--white);
+ color: var(--blue-800);
+ border: 1.5px solid var(--blue-800);
+}
+.btn-outline:hover {
+ background-color: var(--blue-50);
+}
+.btn-full {
+ width: 100%;
+}
+.stats-section.section-matrix {
+ padding: 48px 0 60px;
+}
+.lead-muted {
+ color: var(--slate-600);
+}
+.safety-card {
+ background-color: var(--blue-50);
+ border-color: #cce3f8;
+}
+.safety-card p {
+ margin-bottom: 10px;
+}
+.badge {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ padding: 5px 12px;
+ border-radius: var(--radius-pill);
+ font-size: 0.78rem;
+ font-weight: 600;
+}
+.badge-blue {
+ background-color: var(--blue-100);
+ color: var(--blue-800);
+}
+.badge-green {
+ background-color: var(--green-100);
+ color: var(--green-800);
+}
+.badge-hero {
+ background-color: rgba(255, 255, 255, 0.12);
+ border: 1px solid rgba(255, 255, 255, 0.22);
+ color: var(--green-400);
+}
+/* ==========================================================================
+ Hero Section
+ ========================================================================== */
+.hero {
+ position: relative;
+ background: linear-gradient(125deg, #0b2d56 0%, #0f4c81 52%, #14614b 100%);
+ color: var(--white);
+ padding: 64px 0 88px;
+ overflow: hidden;
+}
+.hero-mountains {
+ position: absolute;
+ inset: auto 0 0 0;
+ width: 100%;
+ height: 150px;
+ pointer-events: none;
+ opacity: 0.28;
+}
+.hero-content {
+NorthPeak Tours - Member 1 (full write-up and code) Page 8
+ position: relative;
+ z-index: 2;
+}
+.hero-title {
+ font-size: clamp(2rem, 4.2vw, 3.15rem);
+ font-weight: 800;
+ line-height: 1.15;
+ letter-spacing: -0.02em;
+ max-width: 720px;
+ margin-top: 14px;
+ margin-bottom: 16px;
+}
+.hero-subtitle {
+ font-size: clamp(1rem, 1.5vw, 1.14rem);
+ color: rgba(255, 255, 255, 0.9);
+ max-width: 650px;
+ margin-bottom: 34px;
+}
+/* Floating Search / Filter Bar */
+.search-bar-card {
+ background-color: var(--white);
+ color: var(--slate-800);
+ border-radius: var(--radius-lg);
+ padding: 20px 22px;
+ box-shadow: var(--shadow-lg);
+ display: grid;
+ grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+ gap: 16px;
+ align-items: end;
+}
+.search-field label {
+ display: block;
+ font-size: 0.72rem;
+ font-weight: 700;
+ letter-spacing: 0.06em;
+ text-transform: uppercase;
+ color: var(--blue-800);
+ margin-bottom: 7px;
+}
+.search-field select {
+ width: 100%;
+ height: 44px;
+ padding: 0 12px;
+ border: 1px solid var(--slate-300);
+ border-radius: var(--radius-sm);
+ background-color: var(--white);
+ color: var(--slate-800);
+ font-size: 0.92rem;
+ font-family: inherit;
+ cursor: pointer;
+}
+.search-field select:focus {
+ outline: 2px solid var(--blue-700);
+ border-color: transparent;
+}
+.search-bar-card .btn {
+ height: 44px;
+ padding: 0 24px;
+ white-space: nowrap;
+}
+/* ==========================================================================
+ Stats Section
+ ========================================================================== */
+.stats-section {
+ background-color: var(--blue-50);
+ padding: 36px 0 24px;
+}
+.stats-grid {
+ display: grid;
+ grid-template-columns: repeat(4, minmax(0, 1fr));
+ gap: 18px;
+}
+.stat-card {
+ background-color: var(--white);
+ border: 1px solid var(--slate-200);
+ border-radius: var(--radius-md);
+ padding: 24px 18px;
+ text-align: center;
+ box-shadow: var(--shadow-sm);
+}
+.stat-value {
+ font-size: 2rem;
+ font-weight: 800;
+ line-height: 1.1;
+ margin-bottom: 6px;
+}
+.stat-value.is-blue {
+ color: var(--blue-800);
+}
+NorthPeak Tours - Member 1 (full write-up and code) Page 9
+.stat-value.is-green {
+ color: var(--green-700);
+}
+.stat-label {
+ font-size: 0.88rem;
+ color: var(--slate-600);
+ font-weight: 500;
+}
+/* ==========================================================================
+ Numbered Feature Cards Section
+ ========================================================================== */
+.section-pad {
+ padding: 56px 0;
+}
+.section-header {
+ display: flex;
+ align-items: flex-end;
+ justify-content: space-between;
+ gap: 16px;
+ margin-bottom: 28px;
+ flex-wrap: wrap;
+}
+.section-title {
+ font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+ font-weight: 800;
+ color: var(--blue-900);
+ letter-spacing: -0.015em;
+}
+.section-desc {
+ color: var(--slate-600);
+ max-width: 600px;
+ margin-top: 6px;
+ font-size: 0.96rem;
+}
+.feature-cards-grid {
+ display: grid;
+ grid-template-columns: repeat(3, minmax(0, 1fr));
+ gap: 20px;
+}
+.feature-card {
+ display: flex;
+ align-items: flex-start;
+ gap: 16px;
+ padding: 24px 22px;
+ border-radius: var(--radius-lg);
+ transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.feature-card:hover {
+ transform: translateY(-3px);
+ box-shadow: var(--shadow-md);
+}
+.feature-card.theme-blue {
+ background-color: var(--blue-50);
+ border: 1px solid #cce3f8;
+}
+.feature-card.theme-green {
+ background-color: var(--green-50);
+ border: 1px solid #bbf7d0;
+}
+.feature-num {
+ flex-shrink: 0;
+ width: 44px;
+ height: 44px;
+ border-radius: 10px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-weight: 800;
+ font-size: 1rem;
+ color: var(--white);
+}
+.theme-blue .feature-num {
+ background-color: var(--blue-800);
+}
+.theme-green .feature-num {
+ background-color: var(--green-700);
+}
+.feature-body h3 {
+ font-size: 1.08rem;
+ font-weight: 700;
+ margin-bottom: 6px;
+ line-height: 1.3;
+}
+.theme-blue .feature-body h3 {
+ color: var(--blue-800);
+}
+.theme-green .feature-body h3 {
+ color: var(--green-700);
+}
+NorthPeak Tours - Member 1 (full write-up and code) Page 10
+.feature-body p {
+ font-size: 0.9rem;
+ color: var(--slate-600);
+}
+/* ==========================================================================
+ Page Banner (Used on Destinations & Tour Details Pages)
+ ========================================================================== */
+.page-banner {
+ background: linear-gradient(125deg, #0b2d56 0%, #0f4c81 55%, #14614b 100%);
+ color: var(--white);
+ padding: 44px 0 48px;
+}
+.breadcrumb {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ font-size: 0.85rem;
+ color: rgba(255, 255, 255, 0.78);
+ margin-bottom: 12px;
+ flex-wrap: wrap;
+}
+.breadcrumb a:hover {
+ color: var(--green-400);
+ text-decoration: underline;
+}
+.page-banner h1 {
+ font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+ font-weight: 800;
+ line-height: 1.2;
+ margin-bottom: 10px;
+}
+.page-banner p {
+ color: rgba(255, 255, 255, 0.88);
+ max-width: 660px;
+ font-size: 1rem;
+}
+/* ==========================================================================
+ Featured Destinations Page Styles
+ ========================================================================== */
+.filter-pills {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 10px;
+ margin-bottom: 28px;
+}
+.pill-link {
+ padding: 8px 16px;
+ border-radius: var(--radius-pill);
+ font-size: 0.88rem;
+ font-weight: 600;
+ border: 1px solid var(--slate-300);
+ background-color: var(--white);
+ color: var(--slate-600);
+ transition: all 0.2s ease;
+}
+.pill-link:hover {
+ border-color: var(--blue-800);
+ color: var(--blue-800);
+}
+.pill-link.active {
+ background-color: var(--blue-800);
+ border-color: var(--blue-800);
+ color: var(--white);
+}
+.destinations-grid {
+ display: grid;
+ grid-template-columns: repeat(3, minmax(0, 1fr));
+ gap: 24px;
+}
+.dest-card {
+ background-color: var(--white);
+ border: 1px solid var(--slate-200);
+ border-radius: var(--radius-lg);
+ overflow: hidden;
+ box-shadow: var(--shadow-sm);
+ display: flex;
+ flex-direction: column;
+ transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.dest-card:hover {
+ transform: translateY(-4px);
+ box-shadow: var(--shadow-md);
+}
+.dest-visual {
+ position: relative;
+ height: 175px;
+ background: linear-gradient(145deg, #0f4c81, #14614b);
+ display: flex;
+ align-items: flex-end;
+NorthPeak Tours - Member 1 (full write-up and code) Page 11
+ overflow: hidden;
+}
+.dest-visual.alt-green {
+ background: linear-gradient(145deg, #14532d, #0f4c81);
+}
+.dest-visual svg {
+ width: 100%;
+ height: 100%;
+}
+.dest-badges {
+ position: absolute;
+ top: 12px;
+ left: 12px;
+ right: 12px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 8px;
+}
+.dest-tag {
+ background-color: rgba(11, 21, 40, 0.78);
+ color: var(--white);
+ padding: 4px 10px;
+ border-radius: var(--radius-pill);
+ font-size: 0.76rem;
+ font-weight: 600;
+}
+.dest-rating {
+ background-color: var(--white);
+ color: var(--green-700);
+ padding: 4px 10px;
+ border-radius: var(--radius-pill);
+ font-size: 0.78rem;
+ font-weight: 700;
+}
+.dest-content {
+ padding: 20px;
+ display: flex;
+ flex-direction: column;
+ flex: 1;
+}
+.dest-content h3 {
+ font-size: 1.15rem;
+ font-weight: 700;
+ color: var(--blue-900);
+ margin-bottom: 8px;
+}
+.dest-meta {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 8px;
+ margin-bottom: 12px;
+}
+.dest-content p {
+ font-size: 0.9rem;
+ color: var(--slate-600);
+ margin-bottom: 18px;
+ flex: 1;
+}
+.dest-footer {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 12px;
+ padding-top: 14px;
+ border-top: 1px solid var(--slate-200);
+}
+.dest-price small {
+ display: block;
+ font-size: 0.75rem;
+ color: var(--slate-500);
+}
+.dest-price strong {
+ font-size: 1.05rem;
+ color: var(--blue-800);
+}
+/* Responsive Comparison Table */
+.table-wrap {
+ background-color: var(--white);
+ border: 1px solid var(--slate-200);
+ border-radius: var(--radius-md);
+ overflow-x: auto;
+ box-shadow: var(--shadow-sm);
+}
+.info-table {
+ width: 100%;
+ border-collapse: collapse;
+ min-width: 640px;
+ text-align: left;
+NorthPeak Tours - Member 1 (full write-up and code) Page 12
+}
+.info-table th {
+ background-color: var(--blue-800);
+ color: var(--white);
+ padding: 14px 18px;
+ font-size: 0.85rem;
+ text-transform: uppercase;
+ letter-spacing: 0.04em;
+}
+.info-table td {
+ padding: 14px 18px;
+ border-bottom: 1px solid var(--slate-200);
+ font-size: 0.92rem;
+ color: var(--slate-800);
+}
+.info-table tbody tr:nth-child(even) {
+ background-color: var(--blue-50);
+}
+/* ==========================================================================
+ Tour Details Page Styles
+ ========================================================================== */
+.tour-highlights-strip {
+ background-color: var(--blue-50);
+ border-bottom: 1px solid var(--slate-200);
+ padding: 20px 0;
+}
+.highlights-grid {
+ display: grid;
+ grid-template-columns: repeat(4, minmax(0, 1fr));
+ gap: 16px;
+}
+.highlight-item {
+ background-color: var(--white);
+ border: 1px solid var(--slate-200);
+ border-radius: var(--radius-sm);
+ padding: 14px 16px;
+}
+.highlight-item span {
+ display: block;
+ font-size: 0.76rem;
+ text-transform: uppercase;
+ letter-spacing: 0.05em;
+ color: var(--slate-500);
+ font-weight: 700;
+}
+.highlight-item strong {
+ font-size: 1rem;
+ color: var(--blue-900);
+}
+.tour-layout {
+ display: grid;
+ grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+ gap: 28px;
+ align-items: start;
+}
+.detail-card {
+ background-color: var(--white);
+ border: 1px solid var(--slate-200);
+ border-radius: var(--radius-lg);
+ padding: 26px;
+ box-shadow: var(--shadow-sm);
+ margin-bottom: 24px;
+}
+.detail-card h2 {
+ font-size: 1.3rem;
+ color: var(--blue-900);
+ margin-bottom: 14px;
+}
+.check-list {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 12px;
+ margin-top: 14px;
+}
+.check-list li {
+ position: relative;
+ padding-left: 24px;
+ font-size: 0.93rem;
+ color: var(--slate-600);
+}
+.check-list li::before {
+ content: "✓";
+ position: absolute;
+ left: 0;
+ top: 0;
+ color: var(--green-700);
+ font-weight: 800;
+}
+.itinerary-list {
+NorthPeak Tours - Member 1 (full write-up and code) Page 13
+ display: flex;
+ flex-direction: column;
+ gap: 14px;
+}
+.itinerary-item {
+ display: flex;
+ align-items: flex-start;
+ gap: 16px;
+ padding: 18px;
+ border-radius: var(--radius-md);
+}
+.itinerary-item.theme-blue {
+ background-color: var(--blue-50);
+ border: 1px solid #cce3f8;
+}
+.itinerary-item.theme-green {
+ background-color: var(--green-50);
+ border: 1px solid #bbf7d0;
+}
+.itinerary-item h3 {
+ font-size: 1.02rem;
+ margin-bottom: 4px;
+}
+.itinerary-item.theme-blue h3 {
+ color: var(--blue-800);
+}
+.itinerary-item.theme-green h3 {
+ color: var(--green-700);
+}
+.itinerary-item p {
+ font-size: 0.9rem;
+ color: var(--slate-600);
+}
+.inc-exc-grid {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 18px;
+}
+.inc-box {
+ background-color: var(--green-50);
+ border: 1px solid #bbf7d0;
+ border-radius: var(--radius-md);
+ padding: 18px;
+}
+.exc-box {
+ background-color: var(--blue-50);
+ border: 1px solid #cce3f8;
+ border-radius: var(--radius-md);
+ padding: 18px;
+}
+.inc-box h3 {
+ color: var(--green-700);
+ font-size: 1rem;
+ margin-bottom: 10px;
+}
+.exc-box h3 {
+ color: var(--blue-800);
+ font-size: 1rem;
+ margin-bottom: 10px;
+}
+.inc-box li,
+.exc-box li {
+ font-size: 0.9rem;
+ color: var(--slate-600);
+ margin-bottom: 7px;
+ padding-left: 16px;
+ position: relative;
+}
+.inc-box li::before {
+ content: "•";
+ position: absolute;
+ left: 0;
+ color: var(--green-700);
+ font-weight: 800;
+}
+.exc-box li::before {
+ content: "•";
+ position: absolute;
+ left: 0;
+ color: var(--blue-800);
+ font-weight: 800;
+}
+/* Booking Sidebar */
+.sidebar-sticky {
+ position: sticky;
+ top: 90px;
+}
+.booking-card {
+ background-color: var(--white);
+NorthPeak Tours - Member 1 (full write-up and code) Page 14
+ border: 2px solid var(--blue-800);
+ border-radius: var(--radius-lg);
+ padding: 24px;
+ box-shadow: var(--shadow-md);
+ margin-bottom: 20px;
+}
+.price-header {
+ display: flex;
+ align-items: baseline;
+ justify-content: space-between;
+ padding-bottom: 14px;
+ border-bottom: 1px solid var(--slate-200);
+ margin-bottom: 16px;
+}
+.price-header strong {
+ font-size: 1.6rem;
+ color: var(--blue-800);
+}
+.price-header span {
+ font-size: 0.85rem;
+ color: var(--slate-500);
+}
+.form-group {
+ margin-bottom: 14px;
+}
+.form-group label {
+ display: block;
+ font-size: 0.78rem;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.04em;
+ color: var(--blue-800);
+ margin-bottom: 6px;
+}
+.form-group input,
+.form-group select {
+ width: 100%;
+ height: 42px;
+ padding: 0 12px;
+ border: 1px solid var(--slate-300);
+ border-radius: var(--radius-sm);
+ font-family: inherit;
+ font-size: 0.92rem;
+}
+.booking-summary {
+ background-color: var(--blue-50);
+ border-radius: var(--radius-sm);
+ padding: 12px 14px;
+ margin-bottom: 16px;
+ font-size: 0.88rem;
+}
+.summary-row {
+ display: flex;
+ justify-content: space-between;
+ margin-bottom: 6px;
+ color: var(--slate-600);
+}
+.summary-row.total {
+ margin-bottom: 0;
+ padding-top: 6px;
+ border-top: 1px solid #cce3f8;
+ font-weight: 700;
+ color: var(--blue-900);
+}
+.helpline-card {
+ background-color: var(--navy-950);
+ color: var(--white);
+ border-radius: var(--radius-lg);
+ padding: 20px 22px;
+}
+.helpline-card h3 {
+ font-size: 0.9rem;
+ letter-spacing: 0.06em;
+ text-transform: uppercase;
+ color: var(--green-400);
+ margin-bottom: 8px;
+}
+.helpline-card p {
+ font-size: 0.9rem;
+ color: var(--slate-300);
+ margin-bottom: 6px;
+}
+/* ==========================================================================
+ Dark Navy Footer
+ ========================================================================== */
+.site-footer {
+ background-color: var(--navy-950);
+ color: var(--white);
+ padding: 52px 0 28px;
+NorthPeak Tours - Member 1 (full write-up and code) Page 15
+ margin-top: 24px;
+}
+.footer-grid {
+ display: grid;
+ grid-template-columns: 1.4fr 1fr 1.1fr;
+ gap: 32px;
+ padding-bottom: 34px;
+ border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.footer-brand {
+ font-size: 1.35rem;
+ font-weight: 800;
+ margin-bottom: 12px;
+}
+.footer-brand span {
+ color: var(--green-400);
+}
+.footer-text {
+ font-size: 0.9rem;
+ color: var(--slate-300);
+ max-width: 340px;
+}
+.footer-col h4 {
+ font-size: 0.82rem;
+ font-weight: 700;
+ letter-spacing: 0.08em;
+ text-transform: uppercase;
+ color: var(--white);
+ margin-bottom: 14px;
+}
+.footer-links {
+ display: flex;
+ flex-direction: column;
+ gap: 9px;
+}
+.footer-links a {
+ font-size: 0.9rem;
+ color: var(--slate-300);
+ transition: color 0.2s ease;
+}
+.footer-links a:hover {
+ color: var(--green-400);
+}
+.footer-contact p {
+ font-size: 0.9rem;
+ color: var(--slate-300);
+ margin-bottom: 8px;
+}
+.footer-contact strong {
+ color: var(--white);
+}
+.footer-contact a {
+ color: var(--green-400);
+}
+.footer-bottom {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 16px;
+ padding-top: 22px;
+ flex-wrap: wrap;
+ font-size: 0.82rem;
+ color: var(--slate-500);
+}
+.ai-disclosure {
+ border: 1px solid rgba(255, 255, 255, 0.16);
+ border-radius: var(--radius-sm);
+ padding: 7px 14px;
+ color: var(--slate-300);
+ font-size: 0.8rem;
+}
+/* ==========================================================================
+ Responsive Breakpoints (Tablet <= 992px, Mobile <= 768px)
+ ========================================================================== */
+@media (max-width: 992px) {
+ .search-bar-card {
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ }
+ .search-bar-card .btn {
+ grid-column: 1 / -1;
+ width: 100%;
+ }
+ .stats-grid,
+ .highlights-grid {
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ }
+ .feature-cards-grid,
+ .destinations-grid {
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+NorthPeak Tours - Member 1 (full write-up and code) Page 16
+ }
+ .tour-layout {
+ grid-template-columns: 1fr;
+ }
+ .sidebar-sticky {
+ position: static;
+ }
+ .footer-grid {
+ grid-template-columns: 1fr 1fr;
+ }
+}
+@media (max-width: 768px) {
+ .nav-toggle-label {
+ display: inline-block;
+ }
+ .nav-menu {
+ display: none;
+ width: 100%;
+ flex-direction: column;
+ align-items: stretch;
+ padding: 12px 0 18px;
+ border-top: 1px solid rgba(255, 255, 255, 0.1);
+ }
+ .nav-toggle:checked ~ .nav-menu {
+ display: flex;
+ }
+ .nav-link,
+ .nav-cta {
+ text-align: center;
+ }
+ .hero {
+ padding: 46px 0 64px;
+ }
+ .search-bar-card {
+ grid-template-columns: 1fr;
+ }
+ .stats-grid,
+ .highlights-grid,
+ .feature-cards-grid,
+ .destinations-grid,
+ .check-list,
+ .inc-exc-grid,
+ .footer-grid {
+ grid-template-columns: 1fr;
+ }
+ .footer-bottom {
+ flex-direction: column;
+ align-items: flex-start;
+ }
+}
+NorthPeak Tours - Member 1 (full write-up and code) Page 17
+index.html (Home)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>NorthPeak Tours — Home</title>
+ <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+ <header class="site-header">
+ <div class="container nav-wrapper">
+ <a href="index.html" class="brand-logo">
+ <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+ <rect width="32" height="32" rx="8" fill="#0F4C81" />
+ <path d="M5 24L13 10L18.5 18.5L22 14L27 24H5Z" fill="#34D399" />
+ <path d="M13 10L15.8 14.6L13 16.5L10.2 14.6L13 10Z" fill="#FFFFFF" />
+ </svg>
+ <span>NorthPeak <span class="brand-accent">Tours</span></span>
+ </a>
+ <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+ <label for="nav-toggle" class="nav-toggle-label">Menu &#9776;</label>
+ <nav class="nav-menu" aria-label="Main Navigation">
+ <a href="index.html" class="nav-link active">Home</a>
+ <a href="destinations.html" class="nav-link">Featured Destinations</a>
+ <a href="tour-details.html" class="nav-link">Tour Details</a>
+ <a href="destinations.html" class="nav-cta">Explore Tours &rarr;</a>
+ </nav>
+ </div>
+ </header>
+ <main>
+ <section class="hero">
+ <svg class="hero-mountains" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+ <polygon points="0,200 180,85 360,165 560,50 780,150 1020,40 1240,145 1440,70 1440,200" fill="#081C34" />
+ <polygon points="0,200 240,120 450,180 710,95 930,175 1170,88 1440,160 1440,200" fill="#0B3B2E" />
+ </svg>
+ <div class="container hero-content">
+ <span class="badge badge-hero">&#9679; Gilgit-Baltistan &amp; Khyber Pakhtunkhwa</span>
+ <h1 class="hero-title">Explore Northern Peaks With Confidence</h1>
+ <p class="hero-subtitle">
+ Curated valley stays, authentic highland cuisine &amp; road stops, and real-time Karakoram
+ route safety—planned transparently for families and student travelers.
+ </p>
+ <form class="search-bar-card" action="destinations.html" method="get">
+ <div class="search-field">
+ <label for="valley">Destination Valley</label>
+ <select id="valley" name="valley">
+ <option value="all">All Northern Valleys</option>
+ <option value="hunza">Hunza Valley</option>
+ <option value="skardu">Skardu &amp; Baltistan</option>
+ <option value="swat">Swat &amp; Kalam</option>
+ <option value="fairy-meadows">Fairy Meadows</option>
+ </select>
+ </div>
+ <div class="search-field">
+ <label for="season">Travel Season</label>
+ <select id="season" name="season">
+ <option value="summer">Summer Alpine (May – Aug)</option>
+ <option value="autumn">Autumn Colors (Sep – Oct)</option>
+ <option value="spring">Spring Blossom (Mar – Apr)</option>
+ <option value="winter">Winter Snow (Nov – Feb)</option>
+ </select>
+ </div>
+ <div class="search-field">
+ <label for="group">Group Size</label>
+ <select id="group" name="group">
+ <option value="4">4 Travelers (Family / Friends)</option>
+ <option value="2">2 Travelers (Couple)</option>
+ <option value="8">6–12 Travelers (Student Group)</option>
+ <option value="1">1 Traveler (Solo)</option>
+ </select>
+ </div>
+ <button type="submit" class="btn btn-green">Explore Destinations &rarr;</button>
+ </form>
+ </div>
+ </section>
+ <section class="stats-section" aria-label="Platform Highlights">
+ <div class="container stats-grid">
+ <article class="stat-card">
+ <div class="stat-value is-blue">18+</div>
+ <div class="stat-label">Verified Valley Stays</div>
+ </article>
+ <article class="stat-card">
+ <div class="stat-value is-green">100%</div>
+ <div class="stat-label">KKH Route Safety Checks</div>
+ </article>
+ <article class="stat-card">
+NorthPeak Tours - Member 1 (full write-up and code) Page 18
+ <div class="stat-value is-blue">24/7</div>
+ <div class="stat-label">Local Basecamp Support</div>
+ </article>
+ <article class="stat-card">
+ <div class="stat-value is-green">4.9&#9733;</div>
+ <div class="stat-label">Student &amp; Family Rating</div>
+ </article>
+ </div>
+ </section>
+ <section class="section-pad">
+ <div class="container">
+ <div class="section-header">
+ <div>
+ <h2 class="section-title">Plan Your Northern Journey</h2>
+ <p class="section-desc">
+ Jump directly to curated valleys, detailed tour packages, and mountain safety readiness.
+ </p>
+ </div>
+ <a href="destinations.html" class="btn btn-outline">Browse All Valleys &rarr;</a>
+ </div>
+ <div class="feature-cards-grid">
+ <a href="destinations.html" class="feature-card theme-blue">
+ <div class="feature-num">01</div>
+ <div class="feature-body">
+ <h3>Featured Destinations &rarr;</h3>
+ <p>
+ Filter northern valleys by elevation, season &amp; budget across Hunza, Skardu, Swat,
+ and Fairy Meadows.
+ </p>
+ </div>
+ </a>
+ <a href="tour-details.html" class="feature-card theme-green">
+ <div class="feature-num">02</div>
+ <div class="feature-body">
+ <h3>Tour Details &amp; Itineraries &rarr;</h3>
+ <p>
+ Explore day-by-day mountain schedules, transport specs, meal inclusions, and transparent
+ PKR pricing.
+ </p>
+ </div>
+ </a>
+ <a href="tour-details.html#safety-info" class="feature-card theme-blue">
+ <div class="feature-num">03</div>
+ <div class="feature-body">
+ <h3>Mountain Safety &amp; Check-In &rarr;</h3>
+ <p>
+ Review KKH advisories, altitude tips, and direct Gilgit &amp; Skardu basecamp helpline
+ support.
+ </p>
+ </div>
+ </a>
+ </div>
+ </div>
+ </section>
+ </main>
+ <footer class="site-footer">
+ <div class="container">
+ <div class="footer-grid">
+ <div>
+ <div class="footer-brand">NorthPeak <span>Tours</span></div>
+ <p class="footer-text">
+ Responsible mountain tourism across Gilgit-Baltistan and Khyber Pakhtunkhwa. Built with
+ a clean Blue, White &amp; Green design system.
+ </p>
+ </div>
+ <div class="footer-col">
+ <h4>Quick Navigation</h4>
+ <ul class="footer-links">
+ <li><a href="index.html">Home Overview</a></li>
+ <li><a href="destinations.html">Featured Destinations</a></li>
+ <li><a href="tour-details.html">Tour Details &amp; Itinerary</a></li>
+ <li><a href="tour-details.html#safety-info">Mountain Safety Guide</a></li>
+ </ul>
+ </div>
+ <div class="footer-col footer-contact">
+ <h4>Northern Helpline</h4>
+ <p>Gilgit &amp; Skardu Basecamp Desk: <strong>+92 5811 450920</strong></p>
+ <p>Email: <a href="mailto:safety@northpeaktours.pk">safety@northpeaktours.pk</a></p>
+ </div>
+ </div>
+ <div class="footer-bottom">
+ <p>&copy; 2026 NorthPeak Tours &mdash; Academic Web Prototype &amp; Layout Inspiration.</p>
+ <div class="ai-disclosure">
+ Custom SVG graphics used; responsive HTML &amp; CSS layout built without external frameworks.
+ </div>
+ </div>
+ </div>
+ </footer>
+</body>
+NorthPeak Tours - Member 1 (full write-up and code) Page 19
+</html>
+NorthPeak Tours - Member 1 (full write-up and code) Page 20
+destinations.html (Featured Destinations)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Featured Destinations — NorthPeak Tours</title>
+ <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+ <header class="site-header">
+ <div class="container nav-wrapper">
+ <a href="index.html" class="brand-logo">
+ <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+ <rect width="32" height="32" rx="8" fill="#0F4C81" />
+ <path d="M5 24L13 10L18.5 18.5L22 14L27 24H5Z" fill="#34D399" />
+ <path d="M13 10L15.8 14.6L13 16.5L10.2 14.6L13 10Z" fill="#FFFFFF" />
+ </svg>
+ <span>NorthPeak <span class="brand-accent">Tours</span></span>
+ </a>
+ <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+ <label for="nav-toggle" class="nav-toggle-label">Menu &#9776;</label>
+ <nav class="nav-menu" aria-label="Main Navigation">
+ <a href="index.html" class="nav-link">Home</a>
+ <a href="destinations.html" class="nav-link active">Featured Destinations</a>
+ <a href="tour-details.html" class="nav-link">Tour Details</a>
+ <a href="tour-details.html" class="nav-cta">View Flagship Tour &rarr;</a>
+ </nav>
+ </div>
+ </header>
+ <main>
+ <section class="page-banner">
+ <div class="container">
+ <div class="breadcrumb">
+ <a href="index.html">Home</a>
+ <span>/</span>
+ <span>Featured Destinations</span>
+ </div>
+ <h1>Featured Northern Destinations</h1>
+ <p>
+ Explore handpicked alpine valleys across Gilgit-Baltistan and Khyber Pakhtunkhwa with
+ verified road status, ideal travel seasons, and transparent per-person estimates.
+ </p>
+ </div>
+ </section>
+ <section class="section-pad">
+ <div class="container">
+ <div class="filter-pills" aria-label="Region Categories">
+ <a href="#all-valleys" class="pill-link active">All Valleys (6)</a>
+ <a href="#hunza" class="pill-link">Gilgit-Baltistan</a>
+ <a href="#swat" class="pill-link">Khyber Pakhtunkhwa</a>
+ <a href="#seasonal-matrix" class="pill-link">Season Comparison</a>
+ </div>
+ <div id="all-valleys" class="destinations-grid">
+ <article id="hunza" class="dest-card">
+ <div class="dest-visual">
+ <svg viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true">
+ <circle cx="320" cy="46" r="24" fill="#34D399" opacity="0.25" />
+ <polygon points="0,180 95,70 185,145 270,55 400,150 400,180" fill="#0B2545" opacity="0.7" />
+ <polygon points="0,180 140,105 245,160 330,90 400,145 400,180" fill="#166534" opacity="0.75" />
+ </svg>
+ <div class="dest-badges">
+ <span class="dest-tag">Gilgit-Baltistan</span>
+ <span class="dest-rating">4.9 &#9733;</span>
+ </div>
+ </div>
+ <div class="dest-content">
+ <h3>Hunza &amp; Khunjerab Pass</h3>
+ <div class="dest-meta">
+ <span class="badge badge-blue">2,438m – 4,693m</span>
+ <span class="badge badge-green">May – Oct</span>
+ </div>
+ <p>
+ Iconic Karakoram views of Rakaposhi, Baltit &amp; Altit Forts, Attabad Lake boating,
+ and Passu Cones along the KKH.
+ </p>
+ <div class="dest-footer">
+ <div class="dest-price">
+ <small>7-Day Package from</small>
+ <strong>PKR 68,500</strong>
+ </div>
+ <a href="tour-details.html" class="btn btn-blue">Tour Details &rarr;</a>
+ </div>
+ </div>
+ </article>
+ <article class="dest-card">
+ <div class="dest-visual alt-green">
+NorthPeak Tours - Member 1 (full write-up and code) Page 21
+ <svg viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true">
+ <circle cx="80" cy="48" r="22" fill="#FFFFFF" opacity="0.2" />
+ <polygon points="0,180 110,60 220,145 310,75 400,140 400,180" fill="#0B2545" opacity="0.65" />
+ <rect x="0" y="148" width="400" height="32" fill="#0F4C81" opacity="0.85" />
+ </svg>
+ <div class="dest-badges">
+ <span class="dest-tag">Baltistan</span>
+ <span class="dest-rating">4.9 &#9733;</span>
+ </div>
+ </div>
+ <div class="dest-content">
+ <h3>Skardu &amp; Deosai Plains</h3>
+ <div class="dest-meta">
+ <span class="badge badge-blue">2,228m – 4,114m</span>
+ <span class="badge badge-green">Jun – Sep</span>
+ </div>
+ <p>
+ Home to Shangrila Resort, Upper Kachura Lake, Cold Desert Sarfaranga, and wildflower
+ plateaus of Deosai National Park.
+ </p>
+ <div class="dest-footer">
+ <div class="dest-price">
+ <small>6-Day Package from</small>
+ <strong>PKR 64,000</strong>
+ </div>
+ <a href="tour-details.html" class="btn btn-green">Tour Details &rarr;</a>
+ </div>
+ </div>
+ </article>
+ <article class="dest-card">
+ <div class="dest-visual">
+ <svg viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true">
+ <polygon points="0,180 150,40 290,150 400,85 400,180" fill="#0B2545" opacity="0.72" />
+ <polygon points="150,40 182,78 152,92 122,76" fill="#FFFFFF" opacity="0.85" />
+ <polygon points="0,180 90,130 220,170 340,120 400,180" fill="#15803D" opacity="0.75" />
+ </svg>
+ <div class="dest-badges">
+ <span class="dest-tag">Diamer</span>
+ <span class="dest-rating">4.8 &#9733;</span>
+ </div>
+ </div>
+ <div class="dest-content">
+ <h3>Fairy Meadows &amp; Nanga Parbat</h3>
+ <div class="dest-meta">
+ <span class="badge badge-blue">3,300m Altitude</span>
+ <span class="badge badge-green">May – Sep</span>
+ </div>
+ <p>
+ Thrilling Raikot jeep track and pine forest trek leading directly to the Basecamp
+ reflection pond facing Nanga Parbat.
+ </p>
+ <div class="dest-footer">
+ <div class="dest-price">
+ <small>5-Day Package from</small>
+ <strong>PKR 52,000</strong>
+ </div>
+ <a href="tour-details.html" class="btn btn-blue">Tour Details &rarr;</a>
+ </div>
+ </div>
+ </article>
+ <article id="swat" class="dest-card">
+ <div class="dest-visual alt-green">
+ <svg viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true">
+ <polygon points="0,180 80,95 190,155 280,72 400,145 400,180" fill="#14532D" opacity="0.8" />
+ <polygon points="0,180 160,125 270,170 400,118 400,180" fill="#0F4C81" opacity="0.65" />
+ </svg>
+ <div class="dest-badges">
+ <span class="dest-tag">Khyber Pakhtunkhwa</span>
+ <span class="dest-rating">4.8 &#9733;</span>
+ </div>
+ </div>
+ <div class="dest-content">
+ <h3>Swat, Kalam &amp; Mahodand Lake</h3>
+ <div class="dest-meta">
+ <span class="badge badge-blue">2,000m – 2,865m</span>
+ <span class="badge badge-green">Year-Round</span>
+ </div>
+ <p>
+ Family-friendly green meadows, Malam Jabba chairlift, Usho cedar forests, and
+ emerald waters of Mahodand Lake.
+ </p>
+ <div class="dest-footer">
+ <div class="dest-price">
+ <small>4-Day Package from</small>
+ <strong>PKR 34,500</strong>
+ </div>
+ <a href="tour-details.html" class="btn btn-green">Tour Details &rarr;</a>
+ </div>
+ </div>
+NorthPeak Tours - Member 1 (full write-up and code) Page 22
+ </article>
+ <article class="dest-card">
+ <div class="dest-visual">
+ <svg viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true">
+ <polygon points="0,180 120,75 230,150 325,65 400,155 400,180" fill="#0B2545" opacity="0.72" />
+ <ellipse cx="210" cy="166" rx="140" ry="18" fill="#34D399" opacity="0.4" />
+ </svg>
+ <div class="dest-badges">
+ <span class="dest-tag">Kaghan Valley</span>
+ <span class="dest-rating">4.7 &#9733;</span>
+ </div>
+ </div>
+ <div class="dest-content">
+ <h3>Naran &amp; Saif-ul-Malook</h3>
+ <div class="dest-meta">
+ <span class="badge badge-blue">2,409m – 3,224m</span>
+ <span class="badge badge-green">May – Oct</span>
+ </div>
+ <p>
+ Accessible glacier lakes, Kunhar River trout dining, Lulusar Lake, and scenic
+ Babusar Top crossover route.
+ </p>
+ <div class="dest-footer">
+ <div class="dest-price">
+ <small>3-Day Package from</small>
+ <strong>PKR 27,000</strong>
+ </div>
+ <a href="tour-details.html" class="btn btn-blue">Tour Details &rarr;</a>
+ </div>
+ </div>
+ </article>
+ <article class="dest-card">
+ <div class="dest-visual alt-green">
+ <svg viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true">
+ <polygon points="0,180 70,100 165,155 255,80 350,150 400,110 400,180" fill="#0B2545" opacity="0.68" />
+ <polygon points="0,180 125,130 240,175 400,125 400,180" fill="#166534" opacity="0.82" />
+ </svg>
+ <div class="dest-badges">
+ <span class="dest-tag">Upper Dir</span>
+ <span class="dest-rating">4.8 &#9733;</span>
+ </div>
+ </div>
+ <div class="dest-content">
+ <h3>Kumrat &amp; Jahaz Banda</h3>
+ <div class="dest-meta">
+ <span class="badge badge-blue">2,470m – 3,100m</span>
+ <span class="badge badge-green">Jun – Sep</span>
+ </div>
+ <p>
+ Dense riverside pine woods along Panjkora River, Dojanga waterfalls, and alpine
+ meadows ideal for student camping groups.
+ </p>
+ <div class="dest-footer">
+ <div class="dest-price">
+ <small>4-Day Package from</small>
+ <strong>PKR 32,000</strong>
+ </div>
+ <a href="tour-details.html" class="btn btn-green">Tour Details &rarr;</a>
+ </div>
+ </div>
+ </article>
+ </div>
+ </div>
+ </section>
+ <section id="seasonal-matrix" class="stats-section section-matrix">
+ <div class="container">
+ <div class="section-header">
+ <div>
+ <h2 class="section-title">Valley Season &amp; Route Matrix</h2>
+ <p class="section-desc">
+ Compare drive times from Islamabad, maximum elevation, and road accessibility before choosing a tour.
+ </p>
+ </div>
+ </div>
+ <div class="table-wrap">
+ <table class="info-table">
+ <thead>
+ <tr>
+ <th>Destination</th>
+ <th>Province / Region</th>
+ <th>Drive from Islamabad</th>
+ <th>Best Travel Window</th>
+ <th>Difficulty Level</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>Hunza &amp; Khunjerab</strong></td>
+ <td>Gilgit-Baltistan</td>
+NorthPeak Tours - Member 1 (full write-up and code) Page 23
+ <td>12 – 14 Hours (KKH / Babusar)</td>
+ <td>March – October</td>
+ <td>Easy (Family Friendly)</td>
+ </tr>
+ <tr>
+ <td><strong>Skardu &amp; Deosai</strong></td>
+ <td>Gilgit-Baltistan</td>
+ <td>14 – 16 Hours (or 1h Flight)</td>
+ <td>June – September</td>
+ <td>Moderate (4x4 for Deosai)</td>
+ </tr>
+ <tr>
+ <td><strong>Fairy Meadows</strong></td>
+ <td>Diamer, GB</td>
+ <td>10 Hours + Jeep &amp; Trek</td>
+ <td>May – September</td>
+ <td>Active (3-Hour Hike)</td>
+ </tr>
+ <tr>
+ <td><strong>Swat &amp; Kalam</strong></td>
+ <td>Khyber Pakhtunkhwa</td>
+ <td>4.5 – 6 Hours (M-16 Swat Expy)</td>
+ <td>All Year</td>
+ <td>Easy (Family Friendly)</td>
+ </tr>
+ <tr>
+ <td><strong>Kumrat Valley</strong></td>
+ <td>Upper Dir, KPK</td>
+ <td>8 – 9 Hours</td>
+ <td>June – September</td>
+ <td>Moderate (Student Groups)</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+ </section>
+ </main>
+ <footer class="site-footer">
+ <div class="container">
+ <div class="footer-grid">
+ <div>
+ <div class="footer-brand">NorthPeak <span>Tours</span></div>
+ <p class="footer-text">
+ Responsible mountain tourism across Gilgit-Baltistan and Khyber Pakhtunkhwa. Built with
+ a clean Blue, White &amp; Green design system.
+ </p>
+ </div>
+ <div class="footer-col">
+ <h4>Quick Navigation</h4>
+ <ul class="footer-links">
+ <li><a href="index.html">Home Overview</a></li>
+ <li><a href="destinations.html">Featured Destinations</a></li>
+ <li><a href="tour-details.html">Tour Details &amp; Itinerary</a></li>
+ <li><a href="tour-details.html#safety-info">Mountain Safety Guide</a></li>
+ </ul>
+ </div>
+ <div class="footer-col footer-contact">
+ <h4>Northern Helpline</h4>
+ <p>Gilgit &amp; Skardu Basecamp Desk: <strong>+92 5811 450920</strong></p>
+ <p>Email: <a href="mailto:safety@northpeaktours.pk">safety@northpeaktours.pk</a></p>
+ </div>
+ </div>
+ <div class="footer-bottom">
+ <p>&copy; 2026 NorthPeak Tours &mdash; Academic Web Prototype &amp; Layout Inspiration.</p>
+ <div class="ai-disclosure">
+ Custom SVG graphics used; responsive HTML &amp; CSS layout built without external frameworks.
+ </div>
+ </div>
+ </div>
+ </footer>
+</body>
+</html>
+NorthPeak Tours - Member 1 (full write-up and code) Page 24
+tour-details.html (Tour Details)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Tour Details — 7-Day Hunza &amp; Khunjerab Expedition | NorthPeak Tours</title>
+ <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+ <header class="site-header">
+ <div class="container nav-wrapper">
+ <a href="index.html" class="brand-logo">
+ <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+ <rect width="32" height="32" rx="8" fill="#0F4C81" />
+ <path d="M5 24L13 10L18.5 18.5L22 14L27 24H5Z" fill="#34D399" />
+ <path d="M13 10L15.8 14.6L13 16.5L10.2 14.6L13 10Z" fill="#FFFFFF" />
+ </svg>
+ <span>NorthPeak <span class="brand-accent">Tours</span></span>
+ </a>
+ <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+ <label for="nav-toggle" class="nav-toggle-label">Menu &#9776;</label>
+ <nav class="nav-menu" aria-label="Main Navigation">
+ <a href="index.html" class="nav-link">Home</a>
+ <a href="destinations.html" class="nav-link">Featured Destinations</a>
+ <a href="tour-details.html" class="nav-link active">Tour Details</a>
+ <a href="#booking-form" class="nav-cta">Reserve Seat &rarr;</a>
+ </nav>
+ </div>
+ </header>
+ <main>
+ <section class="page-banner">
+ <div class="container">
+ <div class="breadcrumb">
+ <a href="index.html">Home</a>
+ <span>/</span>
+ <a href="destinations.html">Featured Destinations</a>
+ <span>/</span>
+ <span>Tour Details</span>
+ </div>
+ <h1>7-Day Hunza, Attabad &amp; Khunjerab Expedition</h1>
+ <p>
+ Complete guided mountain tour from Islamabad covering Karimabad, Baltit Fort, Attabad
+ Lake, Hussaini Bridge, and Khunjerab Pass with verified accommodations.
+ </p>
+ </div>
+ </section>
+ <section class="tour-highlights-strip" aria-label="Tour Specifications">
+ <div class="container highlights-grid">
+ <div class="highlight-item">
+ <span>Duration</span>
+ <strong>7 Days / 6 Nights</strong>
+ </div>
+ <div class="highlight-item">
+ <span>Max Altitude</span>
+ <strong>4,693m (Khunjerab Pass)</strong>
+ </div>
+ <div class="highlight-item">
+ <span>Transport</span>
+ <strong>Toyota Grand Cabin / Coaster</strong>
+ </div>
+ <div class="highlight-item">
+ <span>Rating &amp; Group</span>
+ <strong>4.9 &#9733; &bull; 4–12 Travelers</strong>
+ </div>
+ </div>
+ </section>
+ <section class="section-pad">
+ <div class="container tour-layout">
+ <div>
+ <article class="detail-card">
+ <h2>Expedition Overview</h2>
+ <p class="lead-muted">
+ Designed for university groups and families seeking safe, transparent mountain travel,
+ this expedition pairs comfortable valley lodges in Karimabad and Passu with calibrated
+ daily driving distances and certified Karakoram drivers.
+ </p>
+ <ul class="check-list">
+ <li>Verified heritage &amp; valley-view lodges</li>
+ <li>Daily breakfast &amp; traditional dinner included</li>
+ <li>KKH weather &amp; landslide monitoring</li>
+ <li>Guided entry to Baltit &amp; Altit Forts</li>
+ <li>First-aid &amp; portable oxygen cylinder on board</li>
+ <li>Zero hidden toll or fuel surcharges</li>
+ </ul>
+ </article>
+ <article class="detail-card">
+NorthPeak Tours - Member 1 (full write-up and code) Page 25
+ <h2>Day-by-Day Itinerary</h2>
+ <div class="itinerary-list">
+ <div class="itinerary-item theme-blue">
+ <div class="feature-num">01</div>
+ <div>
+ <h3>Islamabad Departure to Chilas / Besham</h3>
+ <p>
+ Early morning departure via Hazara Motorway and KKH (or Babusar Top in summer).
+ Afternoon riverfront lunch stop and evening hotel check-in.
+ </p>
+ </div>
+ </div>
+ <div class="itinerary-item theme-green">
+ <div class="feature-num">02</div>
+ <div>
+ <h3>Three Mountain Junction &amp; Karimabad Arrival</h3>
+ <p>
+ Stop at the confluence of the Himalayas, Hindu Kush &amp; Karakoram ranges and
+ Rakaposhi Viewpoint before checking into Karimabad lodge.
+ </p>
+ </div>
+ </div>
+ <div class="itinerary-item theme-blue">
+ <div class="feature-num">03</div>
+ <div>
+ <h3>Baltit Fort, Altit Fort &amp; Duikar Sunset</h3>
+ <p>
+ Guided heritage walk through Karimabad Bazaar, centuries-old royal forts, and
+ sunset photography at Eagle's Nest (Duikar).
+ </p>
+ </div>
+ </div>
+ <div class="itinerary-item theme-green">
+ <div class="feature-num">04</div>
+ <div>
+ <h3>Attabad Lake, Hussaini Suspension Bridge &amp; Passu</h3>
+ <p>
+ Turquoise lake boat cruise, walk across Hussaini Bridge, and dinner overlooking
+ the Passu Cathedral Cones.
+ </p>
+ </div>
+ </div>
+ <div class="itinerary-item theme-blue">
+ <div class="feature-num">05</div>
+ <div>
+ <h3>Khunjerab Pass (Pak–China Border)</h3>
+ <p>
+ Ascend through Khunjerab National Park (home to Marco Polo sheep &amp; ibex) to
+ 4,693m altitude before returning to Hunza.
+ </p>
+ </div>
+ </div>
+ <div class="itinerary-item theme-green">
+ <div class="feature-num">06</div>
+ <div>
+ <h3>Nagar Valley / Hopper Glacier &amp; Return to Chilas</h3>
+ <p>
+ Morning excursion to Hopper Glacier in Nagar Valley followed by scenic return
+ drive south along the Indus River.
+ </p>
+ </div>
+ </div>
+ <div class="itinerary-item theme-blue">
+ <div class="feature-num">07</div>
+ <div>
+ <h3>Return Arrival in Islamabad</h3>
+ <p>
+ Scenic mountain highway drive with refreshment stops in Abbottabad, arriving back
+ in Islamabad by evening.
+ </p>
+ </div>
+ </div>
+ </div>
+ </article>
+ <article class="detail-card">
+ <h2>What's Included &amp; Excluded</h2>
+ <div class="inc-exc-grid">
+ <div class="inc-box">
+ <h3>Included in Package</h3>
+ <ul>
+ <li>Private air-conditioned mountain transport</li>
+ <li>6 nights twin/quad-sharing verified stays</li>
+ <li>Daily breakfast &amp; traditional dinner</li>
+ <li>Dedicated tour captain &amp; local guide</li>
+ <li>All highway tolls, fuel &amp; parking fees</li>
+ </ul>
+ </div>
+ <div class="exc-box">
+ <h3>Not Included</h3>
+NorthPeak Tours - Member 1 (full write-up and code) Page 26
+ <ul>
+ <li>Afternoon highway lunches &amp; snacks</li>
+ <li>Fort &amp; National Park entry tickets</li>
+ <li>Attabad boating or zip-line rides</li>
+ <li>Personal trekking gear &amp; insurance</li>
+ <li>Any expenses due to natural roadblocks</li>
+ </ul>
+ </div>
+ </div>
+ </article>
+ <article id="safety-info" class="detail-card safety-card">
+ <h2>Mountain Safety &amp; Altitude Advisory</h2>
+ <p class="lead-muted">
+ Khunjerab Pass reaches 4,693m where oxygen levels drop noticeably. Hydrate regularly,
+ carry warm windproof layers even in July, and register an emergency contact with our
+ Gilgit Basecamp Desk prior to departure.
+ </p>
+ <span class="badge badge-green">&#10003; Verified Satellite Check-In at Passu &amp; Sost</span>
+ </article>
+ </div>
+ <aside class="sidebar-sticky">
+ <div id="booking-form" class="booking-card">
+ <div class="price-header">
+ <div>
+ <strong>PKR 68,500</strong>
+ <span>/ per person</span>
+ </div>
+ <span class="badge badge-green">Available</span>
+ </div>
+ <form action="#booking-form" method="get">
+ <div class="form-group">
+ <label for="departure-date">Preferred Departure</label>
+ <select id="departure-date" name="departure">
+ <option>June 14 – June 20 (Summer Batch)</option>
+ <option>July 05 – July 11 (Family Batch)</option>
+ <option>October 10 – October 16 (Autumn Batch)</option>
+ </select>
+ </div>
+ <div class="form-group">
+ <label for="room-type">Accommodation Tier</label>
+ <select id="room-type" name="room">
+ <option>Standard Quad (Student Group)</option>
+ <option>Deluxe Twin (Family / Couple)</option>
+ </select>
+ </div>
+ <div class="form-group">
+ <label for="traveler-name">Full Name</label>
+ <input type="text" id="traveler-name" placeholder="e.g. Ayesha Khan" required />
+ </div>
+ <div class="form-group">
+ <label for="traveler-phone">WhatsApp / Contact Number</label>
+ <input type="tel" id="traveler-phone" placeholder="+92 300 1234567" required />
+ </div>
+ <div class="booking-summary">
+ <div class="summary-row">
+ <span>Base Package</span>
+ <span>PKR 65,000</span>
+ </div>
+ <div class="summary-row">
+ <span>Safety &amp; Basecamp Support</span>
+ <span>PKR 3,500</span>
+ </div>
+ <div class="summary-row total">
+ <span>Total Estimate</span>
+ <span>PKR 68,500</span>
+ </div>
+ </div>
+ <button type="submit" class="btn btn-green btn-full">
+ Request Seat Reservation &rarr;
+ </button>
+ </form>
+ </div>
+ <div class="helpline-card">
+ <h3>Northern Helpline</h3>
+ <p>Need custom dates for a university or family group?</p>
+ <p><strong>Basecamp Desk:</strong> +92 5811 450920</p>
+ <p><strong>Email:</strong> safety@northpeaktours.pk</p>
+ </div>
+ </aside>
+ </div>
+ </section>
+ </main>
+ <footer class="site-footer">
+ <div class="container">
+ <div class="footer-grid">
+ <div>
+ <div class="footer-brand">NorthPeak <span>Tours</span></div>
+ <p class="footer-text">
+ Responsible mountain tourism across Gilgit-Baltistan and Khyber Pakhtunkhwa. Built with
+NorthPeak Tours - Member 1 (full write-up and code) Page 27
+ a clean Blue, White &amp; Green design system.
+ </p>
+ </div>
+ <div class="footer-col">
+ <h4>Quick Navigation</h4>
+ <ul class="footer-links">
+ <li><a href="index.html">Home Overview</a></li>
+ <li><a href="destinations.html">Featured Destinations</a></li>
+ <li><a href="tour-details.html">Tour Details &amp; Itinerary</a></li>
+ <li><a href="tour-details.html#safety-info">Mountain Safety Guide</a></li>
+ </ul>
+ </div>
+ <div class="footer-col footer-contact">
+ <h4>Northern Helpline</h4>
+ <p>Gilgit &amp; Skardu Basecamp Desk: <strong>+92 5811 450920</strong></p>
+ <p>Email: <a href="mailto:safety@northpeaktours.pk">safety@northpeaktours.pk</a></p>
+ </div>
+ </div>
+ <div class="footer-bottom">
+ <p>&copy; 2026 NorthPeak Tours &mdash; Academic Web Prototype &amp; Layout Inspiration.</p>
+ <div class="ai-disclosure">
+ Custom SVG graphics used; responsive HTML &amp; CSS layout built without external frameworks.
+ </div>
+ </div>
+ </div>
+ </footer>
+</body>
+</html>
