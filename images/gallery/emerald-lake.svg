@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Emerald Alpine Lake surrounded by mountains">
+  <defs>
+    <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <linearGradient id="lake3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#134e4a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="310" fill="url(#sky3)"/>
+  <polygon points="0,310 170,130 350,310" fill="#334e68"/>
+  <polygon points="240,310 460,95 690,310" fill="#243b53"/>
+  <polygon points="460,95 520,165 465,155 415,175" fill="#ffffff"/>
+  <polygon points="560,310 710,160 800,260 800,310" fill="#1e3a5f"/>
+  <rect y="305" width="800" height="215" fill="url(#lake3)"/>
+  <polygon points="280,310 460,445 640,310" fill="#14b8a6" opacity="0.25"/>
+  <line x1="120" y1="360" x2="290" y2="360" stroke="#99f6e4" stroke-width="3" opacity="0.5"/>
+  <line x1="470" y1="415" x2="670" y2="415" stroke="#99f6e4" stroke-width="3" opacity="0.45"/>
+  <rect x="60" y="385" width="130" height="14" rx="4" fill="#7c4a2d"/>
+  <rect x="82" y="399" width="10" height="45" fill="#5c3620"/>
+  <rect x="155" y="399" width="10" height="45" fill="#5c3620"/>
+</svg>
