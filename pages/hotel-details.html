@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Details — NorthPeak Tours</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+  <link rel="stylesheet" href="../css/hotel-details.css" />
+</head>
+<body>
+  <!-- Header & Navigation (Matches pages/stays.html) -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="../index.html" class="brand-logo">
+        <img src="mountain-logo.jpeg" alt="NorthPeak mountain logo" width="44" height="44" />
+        <span>NorthPeak <span class="brand-accent">Tours</span></span>
+      </a>
+
+      <button
+        type="button"
+        id="nav-toggle-btn"
+        class="nav-toggle-btn"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        Menu &#9776;
+      </button>
+
+      <nav id="nav-menu" class="nav-menu" aria-label="Main Navigation">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="destination.html" class="nav-link">Featured Destinations</a>
+        <a href="tour.html" class="nav-link">Tour Details</a>
+        <a href="stays.html" class="nav-link active">Stays</a>
+        <a href="transport.html" class="nav-link">Transport</a>
+        <button type="button" id="open-saved-modal" class="nav-saved-btn">
+          &#9829; Saved <span id="saved-count-badge" class="saved-count-badge">0</span>
+        </button>
+        <a href="#room-options-section" class="nav-cta">View Rooms &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Compact Page Banner with Breadcrumb & Mountain Accent -->
+    <section class="details-banner">
+      <svg class="hero-mountains" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+        <polygon points="0,160 200,70 390,130 620,40 850,125 1090,35 1290,115 1440,55 1440,160" fill="#081C34" />
+        <polygon points="0,160 260,95 490,145 730,75 960,140 1200,72 1440,130 1440,160" fill="#0B3B2E" />
+      </svg>
+
+      <div class="container details-banner-inner">
+        <nav class="breadcrumb-row" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="stays.html">Northern Valley Stays</a>
+          <span aria-hidden="true">/</span>
+          <span id="breadcrumb-hotel-name">Hotel #1</span>
+        </nav>
+
+        <div class="banner-title-row">
+          <div>
+            <span id="banner-dest-badge" class="badge-hero">&#9679; Hunza Valley &bull; Verified Stay</span>
+            <h1 id="banner-hotel-title" class="banner-title">Karimabad Heritage Lodge</h1>
+            <p id="banner-hotel-location" class="banner-subtitle">
+              Karimabad, Hunza Valley &bull; 2,438m &bull; All-season paved KKH access
+            </p>
+          </div>
+          <a href="stays.html" class="btn-back-stays">&larr; Back to All Stays</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Wireframe Content -->
+    <section class="section-pad">
+      <div class="container details-stack">
+        <!-- Row 1: Photo Gallery & Summary Card -->
+        <div class="gallery-summary-grid">
+          <!-- Left: Interactive Gallery Trigger -->
+          <div class="gallery-panel">
+            <button
+              type="button"
+              id="open-gallery-btn"
+              class="gallery-hero-btn"
+              aria-label="Open photo gallery lightbox"
+            >
+              <img
+                id="hero-gallery-image"
+                src="khunjerab-pass.png"
+                alt="Karimabad Heritage Lodge main exterior view"
+              />
+              <span class="gallery-overlay-scrim"></span>
+              <span class="gallery-count-pill" id="gallery-count-pill">4 Photos</span>
+              <span class="gallery-cta-badge">
+                [Click to view photo-gallery of Hotels]
+              </span>
+            </button>
+
+            <div id="gallery-thumbs" class="gallery-thumbs" aria-label="Hotel photo previews"></div>
+          </div>
+
+          <!-- Right: Hotel Summary & Book CTA -->
+          <aside class="summary-card" aria-label="Hotel Summary">
+            <div class="summary-top-row">
+              <span id="hotel-number-label" class="hotel-number-pill">Hotel #1</span>
+              <button
+                type="button"
+                id="save-stay-btn"
+                class="summary-save-btn"
+                aria-label="Save this stay"
+              >
+                <span id="save-stay-icon">&#9825;</span>
+                <span id="save-stay-text">Save Stay</span>
+              </button>
+            </div>
+
+            <h2 id="summary-hotel-name" class="summary-title">Hotel #1</h2>
+            <p id="summary-hotel-subtitle" class="summary-real-name">Karimabad Heritage Lodge</p>
+
+            <div class="rating-row" aria-label="Guest rating">
+              <span id="summary-stars" class="rating-stars">&#9733;&#9733;&#9733;&#9733;</span>
+              <span id="summary-reviews-count" class="rating-reviews">(120 reviews)</span>
+            </div>
+
+            <p id="summary-description" class="summary-desc">
+              Stone-and-timber valley lodge overlooking Rakaposhi Peak, minutes from Baltit Fort and
+              Karimabad Bazaar.
+            </p>
+
+            <div class="amenities-block">
+              <h3>Amenities:</h3>
+              <ul id="summary-amenities-list" class="amenities-list">
+                <li>Free Wifi</li>
+                <li>Breakfast Included</li>
+                <li>Free-Parking</li>
+              </ul>
+            </div>
+
+            <div class="selected-room-preview" id="selected-room-preview">
+              <div>
+                <span class="preview-label">Selected Room</span>
+                <strong id="preview-room-name">Standard room</strong>
+              </div>
+              <div class="preview-price-col">
+                <strong id="preview-room-price">Rs 18,000</strong>
+                <span>per night</span>
+              </div>
+            </div>
+
+            <button type="button" id="open-booking-modal-btn" class="btn-book-stay">
+              Book this stay
+            </button>
+            <p id="booking-status-note" class="booking-status-note" aria-live="polite"></p>
+          </aside>
+        </div>
+
+        <!-- Row 2: Room Options Table -->
+        <section id="room-options-section" class="detail-card" aria-labelledby="room-options-heading">
+          <div class="section-head-row">
+            <div>
+              <h2 id="room-options-heading" class="card-section-title">Room options:</h2>
+              <p class="card-section-sub">
+                Choose your preferred room category, then click <strong>Book this stay</strong> to
+                confirm your reservation.
+              </p>
+            </div>
+            <span class="transparent-rate-pill">Transparent PKR Nightly Rates</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="room-options-table">
+              <thead>
+                <tr>
+                  <th scope="col">Room Type</th>
+                  <th scope="col">Capacity</th>
+                  <th scope="col">Price</th>
+                  <th scope="col" class="text-end">Action</th>
+                </tr>
+              </thead>
+              <tbody id="room-options-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Row 3: Reviews & Map Pin Location -->
+        <section class="reviews-map-grid" aria-label="Guest Reviews and Map Location">
+          <!-- Left: Reviews Card -->
+          <div class="detail-card reviews-card">
+            <div class="reviews-header-row">
+              <div>
+                <h2 class="card-section-title">Reviews</h2>
+                <p id="reviews-summary-line" class="card-section-sub">
+                  Verified feedback from northern travelers
+                </p>
+              </div>
+              <span id="reviews-score-badge" class="reviews-score-badge">4.8 &#9733;</span>
+            </div>
+
+            <div id="featured-review-box" class="review-item is-featured">
+              <blockquote class="review-quote">"Great view of Rakaposhi peak"</blockquote>
+              <p class="review-meta">(By xyz, 1st March, 2025)</p>
+            </div>
+
+            <div id="extra-reviews-list" class="extra-reviews-list" hidden></div>
+
+            <div class="reviews-footer-row">
+              <button
+                type="button"
+                id="toggle-reviews-btn"
+                class="btn-see-more-reviews"
+                aria-expanded="false"
+                aria-controls="extra-reviews-list"
+              >
+                [see more reviews]
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Map Pin Location Card -->
+          <div class="detail-card map-card">
+            <div class="map-card-header">
+              <div>
+                <h2 class="card-section-title">Map pin location</h2>
+                <p id="map-coords-line" class="card-section-sub">
+                  36.3167&deg; N, 74.6500&deg; E &bull; Elevation 2,438m
+                </p>
+              </div>
+              <span class="map-pin-badge">[Map pin location]</span>
+            </div>
+
+            <div class="map-canvas" id="map-canvas" role="img" aria-label="Interactive valley map pin location">
+              <svg viewBox="0 0 460 220" class="valley-map-svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="mapSkyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#e0f2fe" />
+                    <stop offset="100%" stop-color="#ecfdf5" />
+                  </linearGradient>
+                </defs>
+                <rect width="460" height="220" rx="12" fill="url(#mapSkyGrad)" />
+                <!-- Topographic Grid -->
+                <path d="M0 55 H460 M0 110 H460 M0 165 H460 M115 0 V220 M230 0 V220 M345 0 V220" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4" opacity="0.6" />
+                <!-- Mountain Ridges -->
+                <polygon points="0,150 75,65 160,120 245,42 335,115 415,52 460,95 460,160 0,160" fill="#cbd5e1" opacity="0.45" />
+                <polygon points="0,165 110,95 205,135 300,78 400,130 460,102 460,165 0,165" fill="#94a3b8" opacity="0.32" />
+                <!-- Valley Highway / River -->
+                <path d="M18 195 Q130 160 228 152 T444 128" fill="none" stroke="#0f4c81" stroke-width="5" stroke-linecap="round" />
+                <path d="M18 195 Q130 160 228 152 T444 128" fill="none" stroke="#93c5fd" stroke-width="2" stroke-dasharray="6 5" />
+                <!-- Landmark Dots -->
+                <circle cx="98" cy="168" r="5" fill="#081c34" />
+                <text x="98" y="186" text-anchor="middle" font-size="10" font-weight="700" fill="#081c34">KKH Access</text>
+                <circle cx="366" cy="138" r="5" fill="#0b3b2e" />
+                <text x="366" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#0b3b2e" id="svg-landmark-text">Valley Overlook</text>
+              </svg>
+
+              <button
+                type="button"
+                id="map-pin-marker"
+                class="map-pin-marker"
+                title="Click to inspect pin coordinates"
+              >
+                <span class="pin-pulse"></span>
+                <span class="pin-dot">&#9679;</span>
+                <span id="map-pin-label" class="pin-label">Hotel #1 Pin</span>
+              </button>
+            </div>
+
+            <div class="map-meta-footer">
+              <div id="map-landmarks-text" class="map-landmarks-text">
+                1.2 km from Baltit Fort &bull; 450 m from Karimabad Main Bazaar
+              </div>
+              <div class="map-actions">
+                <button type="button" id="copy-coords-btn" class="btn-map-action">
+                  Copy Coordinates
+                </button>
+                <a href="transport.html" class="btn-map-link">Plan Route &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Saved Bookings Strip (populated from localStorage when user books) -->
+        <section id="recent-bookings-section" class="detail-card bookings-history-card" hidden>
+          <div class="section-head-row">
+            <div>
+              <h2 class="card-section-title">Your Stay Reservations</h2>
+              <p class="card-section-sub">
+                Confirmed bookings saved locally in your browser via <code>localStorage</code>.
+              </p>
+            </div>
+            <button type="button" id="clear-bookings-btn" class="btn-remove-saved">
+              Clear History
+            </button>
+          </div>
+          <div id="recent-bookings-list" class="recent-bookings-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Photo Gallery Lightbox Modal -->
+  <div
+    id="gallery-lightbox-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+  >
+    <div class="modal-box lightbox-box">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">Interactive Hotel Photo Gallery</span>
+          <h3 id="lightbox-title">Karimabad Heritage Lodge — Gallery</h3>
+        </div>
+        <button
+          type="button"
+          id="close-lightbox-modal"
+          class="modal-close-btn"
+          aria-label="Close photo gallery"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="lightbox-stage">
+        <button
+          type="button"
+          id="lightbox-prev-btn"
+          class="lightbox-nav-btn prev"
+          aria-label="Previous photo"
+        >
+          &#10094;
+        </button>
+        <img id="lightbox-main-img" src="khunjerab-pass.png" alt="Hotel gallery photo" />
+        <button
+          type="button"
+          id="lightbox-next-btn"
+          class="lightbox-nav-btn next"
+          aria-label="Next photo"
+        >
+          &#10095;
+        </button>
+      </div>
+
+      <div class="lightbox-caption-bar">
+        <span id="lightbox-caption">Main exterior and Rakaposhi valley panorama</span>
+        <span id="lightbox-counter" class="lightbox-counter">1 / 4</span>
+      </div>
+
+      <div id="lightbox-thumbs" class="lightbox-thumbs"></div>
+    </div>
+  </div>
+
+  <!-- Stay Booking Modal -->
+  <div
+    id="booking-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="booking-modal-title"
+  >
+    <div class="modal-box modal-box-booking">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">NorthPeak Direct Stay Reservation</span>
+          <h3 id="booking-modal-title">Book this stay</h3>
+        </div>
+        <button
+          type="button"
+          id="close-booking-modal"
+          class="modal-close-btn"
+          aria-label="Close booking modal"
+        >
+          &times;
+        </button>
+      </div>
+
+      <form id="stay-booking-form" novalidate>
+        <div class="booking-form-grid">
+          <div class="booking-field booking-field-full">
+            <label for="booking-room-select">Selected Room Type</label>
+            <select id="booking-room-select" name="roomType" class="form-select"></select>
+          </div>
+
+          <div class="booking-field">
+            <label for="booking-checkin">Check-in Date</label>
+            <input type="date" id="booking-checkin" name="checkin" class="form-control" required />
+          </div>
+
+          <div class="booking-field">
+            <label for="booking-checkout">Check-out Date</label>
+            <input type="date" id="booking-checkout" name="checkout" class="form-control" required />
+          </div>
+
+          <div class="booking-field">
+            <label for="booking-guests">Guests</label>
+            <input
+              type="number"
+              id="booking-guests"
+              name="guests"
+              class="form-control"
+              min="1"
+              max="6"
+              value="2"
+              required
+            />
+          </div>
+
+          <div class="booking-field">
+            <label for="booking-guest-name">Lead Guest Name</label>
+            <input
+              type="text"
+              id="booking-guest-name"
+              name="guestName"
+              class="form-control"
+              placeholder="e.g., Ayesha Khan"
+              required
+            />
+          </div>
+
+          <div class="booking-field booking-field-full">
+            <label for="booking-guest-phone">Contact Phone / WhatsApp</label>
+            <input
+              type="tel"
+              id="booking-guest-phone"
+              name="guestPhone"
+              class="form-control"
+              placeholder="e.g., +92 300 1234567"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="booking-live-summary">
+          <div>
+            <span id="booking-breakdown-title" class="booking-breakdown-title">Standard room</span>
+            <span id="booking-breakdown-detail" class="booking-breakdown-detail">
+              Rs 18,000 &times; 2 nights &bull; 2 guests
+            </span>
+          </div>
+          <div class="booking-total-price">
+            <span>Estimated Total</span>
+            <strong id="booking-total-pkr">Rs 36,000</strong>
+          </div>
+        </div>
+
+        <p id="booking-form-feedback" class="booking-form-feedback" aria-live="polite"></p>
+
+        <div class="booking-modal-actions">
+          <button type="button" id="cancel-booking-btn" class="btn-reset">Cancel</button>
+          <button type="submit" class="btn-green">Confirm Booking &rarr;</button>
+        </div>
+      </form>
+
+      <!-- Confirmed Booking View -->
+      <div id="booking-confirmation-view" class="booking-confirmation-view" hidden>
+        <div class="confirm-check-badge">&#10003;</div>
+        <h4>Stay Booking Confirmed</h4>
+        <p class="confirm-ref-line">
+          Booking ID: <strong id="confirm-booking-id">NP-STY-000000</strong>
+        </p>
+        <div id="confirm-booking-summary" class="confirm-summary-card"></div>
+        <p class="confirm-note">
+          Your reservation has been saved to <code>localStorage</code>. Present your Booking ID at
+          check-in for guaranteed room allocation.
+        </p>
+        <div class="booking-modal-actions">
+          <button type="button" id="book-another-btn" class="btn-reset">Modify / New Booking</button>
+          <button type="button" id="done-booking-btn" class="btn-green">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Trips / Stays Modal (Matches pages/stays.html) -->
+  <div
+    id="saved-trips-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="saved-modal-title"
+  >
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="saved-modal-title">Your Saved Stays</h3>
+        <button
+          type="button"
+          id="close-saved-modal"
+          class="modal-close-btn"
+          aria-label="Close modal"
+        >
+          &times;
+        </button>
+      </div>
+      <div id="saved-trips-list"></div>
+    </div>
+  </div>
+
+  <!-- Dark Navy Footer (Matches pages/stays.html) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">NorthPeak <span>Tours</span></div>
+          <p class="footer-text">
+            Responsible mountain tourism across Gilgit-Baltistan and Khyber Pakhtunkhwa. Built with
+            a clean Blue, White &amp; Green design system.
+          </p>
+          <p class="footer-text"><a href="mailto:i263022@nu.pk">i263022@nu.pk</a></p>
+          <p class="footer-text"><a href="mailto:i263037@nu.pk">i263037@nu.pk</a></p>
+          <p class="footer-text"><a href="mailto:i263023@isb.edu.pk">i263023@isb.edu.pk</a></p>
+          <p class="footer-text"><a href="mailto:i263034@isb.edu.pk">i263034@isb.edu.pk</a></p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home Overview</a></li>
+            <li><a href="destination.html">Featured Destinations</a></li>
+            <li><a href="tour.html">Tour Details &amp; Itinerary</a></li>
+            <li><a href="stays.html">Northern Valley Stays</a></li>
+            <li><a href="transport.html">Mountain Transport</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-contact">
+          <h4>Northern Helpline</h4>
+          <p>Gilgit &amp; Skardu Basecamp Desk: <strong>+92 5811 450920</strong></p>
+          <p>Email: <a href="mailto:safety@northpeaktours.pk">safety@northpeaktours.pk</a></p>
+          <p class="social-links-row">
+            Follow us:
+            <a href="#facebook" aria-label="NorthPeak Tours on Facebook">FB</a> &middot;
+            <a href="#instagram" aria-label="NorthPeak Tours on Instagram">IG</a> &middot;
+            <a href="#x" aria-label="NorthPeak Tours on X">X</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 NorthPeak Tours &mdash; Academic Web Prototype &amp; Layout Inspiration.</p>
+        <div class="ai-disclosure">
+          Custom SVG graphics used; curated northern valley photography displayed for stay listings.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+  <script src="../js/hotel-details.js"></script>
+</body>
+</html>

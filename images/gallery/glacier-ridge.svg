@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Glacier Ridge snow-covered peaks">
+  <defs>
+    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f2942"/>
+      <stop offset="100%" stop-color="#93c5fd"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#sky2)"/>
+  <ellipse cx="180" cy="110" rx="90" ry="24" fill="#ffffff" opacity="0.35"/>
+  <ellipse cx="560" cy="90" rx="110" ry="26" fill="#ffffff" opacity="0.3"/>
+  <polygon points="0,430 160,190 340,430" fill="#1e3a5f"/>
+  <polygon points="160,190 220,275 165,260 110,285" fill="#e0f2fe"/>
+  <polygon points="240,440 430,130 640,440" fill="#2b4c7e"/>
+  <polygon points="430,130 510,255 445,240 390,270 350,245" fill="#f8fafc"/>
+  <polygon points="490,450 680,175 800,340 800,450" fill="#16324f"/>
+  <polygon points="680,175 735,255 685,240 635,265" fill="#f1f5f9"/>
+  <path d="M0,410 L800,410 L800,520 L0,520 Z" fill="#dbeafe"/>
+  <path d="M0,430 Q220,395 450,430 T800,420 L800,520 L0,520 Z" fill="#93c5fd" opacity="0.6"/>
+</svg>

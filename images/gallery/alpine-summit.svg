@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Alpine Summit sunrise view">
+  <defs>
+    <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b3b5a"/>
+      <stop offset="60%" stop-color="#4e7a9c"/>
+      <stop offset="100%" stop-color="#f4b183"/>
+    </linearGradient>
+    <linearGradient id="peak1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#334e68"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#sky1)"/>
+  <circle cx="610" cy="145" r="46" fill="#fde68a" opacity="0.9"/>
+  <polygon points="0,420 190,170 380,420" fill="#243b53"/>
+  <polygon points="190,170 250,245 195,235 150,260" fill="#f8fafc"/>
+  <polygon points="220,440 460,110 700,440" fill="url(#peak1)"/>
+  <polygon points="460,110 535,215 475,200 420,230 390,205" fill="#ffffff"/>
+  <polygon points="480,440 670,210 800,370 800,440" fill="#102a43"/>
+  <rect y="410" width="800" height="110" fill="#132f38"/>
+  <path d="M0,420 Q200,390 410,420 T800,410 L800,520 L0,520 Z" fill="#1b4332"/>
+</svg>
