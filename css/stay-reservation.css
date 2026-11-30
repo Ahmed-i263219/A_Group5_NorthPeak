@@ -938,22 +938,112 @@
   }
 }
 
-@media (max-width: 576px) {
-  .np-step-progress {
-    padding: 0.75rem 1rem;
+@media (max-width: 767.98px) {
+  .np-res-hero {
+    padding: 1.75rem 0 4.25rem;
   }
 
-  .np-step-circle {
-    width: 32px;
-    height: 32px;
+  .np-res-hero-title {
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    margin-bottom: 0.4rem;
+  }
+
+  .np-prototype-badge {
+    padding: 0.5rem 0.75rem;
     font-size: 0.85rem;
   }
 
+  .np-find-reservation-card .row.g-2 > [class*="col-"] {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .np-step-progress {
+    padding: 0.75rem 0.85rem;
+  }
+
+  .np-step-circle {
+    width: 30px;
+    height: 30px;
+    font-size: 0.82rem;
+  }
+
+  .np-step-label {
+    display: none; /* Keep clean 1 - 2 - 3 circle stepper on phones */
+  }
+
+  .np-step-divider {
+    margin: 0 0.5rem;
+  }
+
   .np-step-card {
-    padding: 1.25rem;
+    padding: 1.15rem 1rem;
+    border-radius: var(--np-radius-sm);
+  }
+
+  .np-step-heading {
+    font-size: 1.25rem;
+  }
+
+  .np-guest-row {
+    flex-wrap: wrap;
+    gap: 0.35rem 0.5rem;
+  }
+
+  .np-guest-label {
+    flex: 1 1 auto;
+    font-size: 0.82rem;
+    min-width: 0;
+  }
+
+  .np-guest-remove-btn {
+    margin-left: auto;
+  }
+
+  .np-guest-input {
+    width: 100%;
+    flex: 1 1 100%;
   }
 
   .np-reference-code {
-    font-size: 1.35rem;
+    font-size: clamp(1.15rem, 5vw, 1.5rem);
+    letter-spacing: 0.08em;
+  }
+
+  .np-voucher-row {
+    font-size: 0.85rem;
+  }
+
+  .np-payment-card {
+    padding: 0.85rem 1rem;
+  }
+
+  .np-confirm-actions {
+    flex-direction: column;
+  }
+
+  .np-confirm-actions .np-btn {
+    width: 100%;
+  }
+
+  .np-step-actions {
+    flex-direction: column-reverse;
+    gap: 0.75rem;
+  }
+
+  .np-step-actions .np-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 375px) {
+  .np-res-breadcrumb {
+    font-size: 0.78rem;
+  }
+
+  .np-reference-banner {
+    padding: 1rem 0.75rem;
   }
 }
