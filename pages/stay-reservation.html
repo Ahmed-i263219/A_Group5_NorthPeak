@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stay Reservation | NorthPeak Tours - Mountain Lodges in Northern Pakistan</title>
+  <meta name="description" content="Reserve your mountain lodge or alpine chalet in Northern Pakistan with instant confirmation, live transparent pricing, and flexible payment options." />
+
+  <!-- Google Fonts: Inter and Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+
+  <!-- Base & Reservation Stylesheets -->
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/stay-reservation.css" />
+</head>
+<body>
+
+  <!-- ======================================================================
+       SHARED HEADER & UNIVERSAL NAVIGATION (Desktop Dropdowns + Offcanvas 15-Page Directory)
+       ====================================================================== -->
+  <header class="np-header">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg p-0" aria-label="Main Navigation">
+        <!-- Brand Logo & Name -->
+        <a class="np-brand" href="stays-directory.html">
+          <img src="../images/logo.svg" alt="NorthPeak Tours Logo" width="44" height="44" />
+          <span class="np-brand-text">NorthPeak <span class="np-brand-accent">Tours</span></span>
+        </a>
+
+        <!-- Desktop Navigation: Categorized Dropdowns Covering All 15 Pages -->
+        <div class="collapse navbar-collapse d-none d-lg-block" id="npDesktopNav">
+          <ul class="navbar-nav mx-auto mb-0 gap-1">
+            
+            <!-- Category 1: Stays & Lodges (Active) -->
+            <li class="nav-item dropdown np-nav-dropdown">
+              <a class="nav-link np-nav-link dropdown-toggle active" href="#" id="navDropStays" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <span>🏨 Stays & Lodges</span>
+              </a>
+              <ul class="dropdown-menu np-dropdown-menu" aria-labelledby="navDropStays">
+                <li><h6 class="np-dropdown-header">Alpine Accommodations</h6></li>
+                <li>
+                  <a class="dropdown-item np-dropdown-item" href="stays-directory.html">
+                    <span class="np-dropdown-icon">🏡</span>
+                    <div class="np-dropdown-text">
+                      <span class="np-dropdown-title">Stays Directory</span>
+                      <span class="np-dropdown-desc">Hunza, Skardu, Naltar & Swat lodges</span>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item np-dropdown-item" href="room-details.html">
+                    <span class="np-dropdown-icon">🛏️</span>
+                    <div class="np-dropdown-text">
+                      <span class="np-dropdown-title">Room Details</span>
+                      <span class="np-dropdown-desc">Alpine suites, amenities & pricing</span>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item np-dropdown-item active" href="stay-reservation.html">
+                    <span class="np-dropdown-icon">📝</span>
+                    <div class="np-dropdown-text">
+                      <span class="np-dropdown-title">Stay Reservation</span>
+                      <span class="np-dropdown-desc">3-step checkout & instant voucher</span>
+                    </div>
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <!-- Category 2: Tours & Treks -->
+            <li class="nav-item dropdown np-nav-dropdown">
+              <a class="nav-link np-nav-link dropdown-toggle" href="#" id="navDropTours" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <span>🥾 Tours & Treks</span>
+              </a>
+              <ul class="dropdown-menu np-dropdown-menu" aria-labelledby="navDropTours">
+                <li><h6 class="np-dropdown-header">Mountain Expeditions</h6></li>
+                <li>
+                  <a class="dropdown-item np-dropdown-item" href="tour.html">
+                    <span class="np-dropdown-icon">🏔️</span>
+                    <div class="np-dropdown-text">
+                      <span class="np-dropdown-title">Tours & Treks Directory</span>
+                      <span class="np-dropdown-desc">K2 Basecamp, Fairy Meadows & trails</span>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item np-dropdown-item" href="destination.html">
+                    <span class="np-dropdown-icon">📍</span>
+                    <div class="np-dropdown-text">
+                      <span class="np-dropdown-title">Top Destinations</span>
+                      <span class="np-dropdown-desc">Hunza, Skardu, Kalam & Gilgit guides</span>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item np-dropdown-item" href="../index.html">
+                    <span class="np-dropdown-icon">⛺</span>
+                    <div class="np-dropdown-text">
+                      <span class="np-dropdown-title">Home Basecamp</span>
+                      <span class="np-dropdown-desc">Central expedition landing portal</span>
+                    </div>
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <!-- Category 3: Dining & Cuisine -->
+            <li class="nav-item dropdown np-nav-dropdown">
+              <a class="nav-link np-nav-link dropdown-toggle" href="#" id="navDropDining" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <span>🍲 Dining & Food</span>
+              </a>
+              <ul class="dropdown-menu np-dropdown-menu" aria-labelledby="navDropDining">
+                <li><h6 class="np-dropdown-header">Mountain Gastronomy</h6></li>
+                <li>
+                  <a class="dropdown-item np-dropdown-item" href="../dining.html">
+                    <span class="np-dropdown-icon">🍽️</span>
+                    <div class="np-dropdown-text">
+                      <span class="np-dropdown-title">Mountain Dining</span>
+                      <span class="np-dropdown-desc">Traditional Balti, Hunza & Swat cuisine</span>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item np-dropdown-item" href="../meal-planner.html">
+                    <span class="np-dropdown-icon">🥗</span>
+                    <div class="np-dropdown-text">
+                      <span class="np-dropdown-title">Trek Meal Planner</span>
+                      <span class="np-dropdown-desc">High-altitude nutrition & day rations</span>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item np-dropdown-item" href="../snacks.html">
+                    <span class="np-dropdown-icon">☕</span>
+                    <div class="np-dropdown-text">
+                      <span class="np-dropdown-title">Trail Snacks & Drinks</span>
+                      <span class="np-dropdown-desc">Apricot energy bars & mountain tea</span>
+                    </div>
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <!-- Category 4: Transport & Services -->
+            <li class="nav-item dropdown np-nav-dropdown">
+              <a class="nav-link np-nav-link dropdown-toggle" href="#" id="navDropMore" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <span>🚙 Transport & Info</span>
+              </a>
+              <ul class="dropdown-menu np-dropdown-menu" aria-labelledby="navDropMore">
+                <li><h6 class="np-dropdown-header">Travel Logistics</h6></li>
+                <li>
+                  <a class="dropdown-item np-dropdown-item" href="transport.html">
+                    <span class="np-dropdown-icon">🚙</span>
+                    <div class="np-dropdown-text">
+                      <span class="np-dropdown-title">4x4 Jeep & Transport</span>
+                      <span class="np-dropdown-desc">Airport transfers & mountain rentals</span>
+                    </div>
+                  </a>
+                </li>
+                <li><hr class="dropdown-divider my-1"></li>
+                <li><h6 class="np-dropdown-header">Traveler Resources</h6></li>
+                <li>
+                  <a class="dropdown-item np-dropdown-item" href="about-contact.html">
+                    <span class="np-dropdown-icon">ℹ️</span>
+                    <div class="np-dropdown-text">
+                      <span class="np-dropdown-title">About NorthPeak & Team</span>
+                      <span class="np-dropdown-desc">Our story, crew & eco-pledge</span>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item np-dropdown-item" href="faqs.html">
+                    <span class="np-dropdown-icon">❓</span>
+                    <div class="np-dropdown-text">
+                      <span class="np-dropdown-title">High-Altitude FAQs</span>
+                      <span class="np-dropdown-desc">Permits, road status & packing advice</span>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item np-dropdown-item" href="reviews-gallery.html">
+                    <span class="np-dropdown-icon">📸</span>
+                    <div class="np-dropdown-text">
+                      <span class="np-dropdown-title">Reviews & Gallery</span>
+                      <span class="np-dropdown-desc">Guest testimonials & expedition gallery</span>
+                    </div>
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+          </ul>
+        </div>
+
+        <!-- Right Side Cluster: All Pages Menu Button + Saved Stays Button + Mobile Hamburger -->
+        <div class="d-flex align-items-center gap-2 ms-auto ms-lg-0">
+          
+          <!-- Desktop "All 15 Pages" Menu Trigger -->
+          <button type="button" class="np-nav-menu-btn d-none d-lg-inline-flex" data-bs-toggle="offcanvas" data-bs-target="#npSiteMenuOffcanvas" aria-controls="npSiteMenuOffcanvas" aria-label="Open complete site navigation menu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <span>All Pages</span>
+            <span class="np-menu-badge">15</span>
+          </button>
+
+          <!-- Saved Stays Button (Available on all screens) -->
+          <button type="button" class="np-nav-saved-btn" data-bs-toggle="modal" data-bs-target="#savedStaysModal" aria-label="View Saved Stays">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span>Saved</span>
+            <span class="np-saved-count">0</span>
+          </button>
+
+          <!-- Mobile Menu Button (Hamburger) -->
+          <button type="button" class="np-menu-btn d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#npSiteMenuOffcanvas" aria-controls="npSiteMenuOffcanvas" aria-label="Open mobile navigation menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <span>Menu</span>
+          </button>
+
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       OFFCANVAS SITE DIRECTORY (All 15 Pages Accessible from Desktop & Mobile)
+       ====================================================================== -->
+  <div class="offcanvas offcanvas-end np-offcanvas" tabindex="-1" id="npSiteMenuOffcanvas" aria-labelledby="npSiteMenuLabel">
+    <div class="offcanvas-header np-offcanvas-header">
+      <div>
+        <h5 class="offcanvas-title np-offcanvas-title" id="npSiteMenuLabel">
+          🏔️ NorthPeak <span class="text-success">Tours</span>
+        </h5>
+        <div class="np-offcanvas-subtitle">Complete Site Directory • 15 Pages Accessible</div>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button>
+    </div>
+
+    <!-- Live Search Filter for quick navigation -->
+    <div class="np-menu-search-wrap">
+      <input type="search" id="npMenuSearch" class="np-menu-search-input" placeholder="Search pages, stays, treks, food..." aria-label="Search all pages in menu" />
+    </div>
+
+    <div class="offcanvas-body np-offcanvas-body" id="npMenuCategoriesContainer">
+      
+      <!-- Group 1: Stays & Lodges (3 Pages) -->
+      <section class="np-menu-category">
+        <div class="np-menu-category-header">
+          <span class="np-menu-category-title">🏡 Mountain Stays & Lodges</span>
+          <span class="np-menu-category-count">3 Pages</span>
+        </div>
+        <div class="np-menu-links-list">
+          <a href="stays-directory.html" class="np-menu-page-link" data-keywords="hotel lodge chalet hunza skardu naltar kalam stays">
+            <div class="np-menu-page-left">
+              <span class="np-menu-page-icon">🏨</span>
+              <div class="np-menu-page-info">
+                <div class="np-menu-page-name">Stays Directory</div>
+                <div class="np-menu-page-desc">Browse mountain lodges, filter destinations & rates</div>
+              </div>
+            </div>
+            <span class="np-menu-page-badge">Stays</span>
+          </a>
+
+          <a href="room-details.html" class="np-menu-page-link" data-keywords="room suite details amenities specs bed price">
+            <div class="np-menu-page-left">
+              <span class="np-menu-page-icon">🛏️</span>
+              <div class="np-menu-page-info">
+                <div class="np-menu-page-name">Room Details</div>
+                <div class="np-menu-page-desc">Specifications, live price breakdown & photos</div>
+              </div>
+            </div>
+            <span class="np-menu-page-badge">Rooms</span>
+          </a>
+
+          <a href="stay-reservation.html" class="np-menu-page-link active" data-keywords="reservation booking checkout voucher confirm guest">
+            <div class="np-menu-page-left">
+              <span class="np-menu-page-icon">📝</span>
+              <div class="np-menu-page-info">
+                <div class="np-menu-page-name">Stay Reservation</div>
+                <div class="np-menu-page-desc">3-step checkout, guest register & voucher lookup</div>
+              </div>
+            </div>
+            <span class="np-menu-page-badge">Active</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Group 2: Tours & Treks (3 Pages) -->
+      <section class="np-menu-category">
+        <div class="np-menu-category-header">
+          <span class="np-menu-category-title">🥾 Tours, Treks & Basecamp</span>
+          <span class="np-menu-category-count">3 Pages</span>
+        </div>
+        <div class="np-menu-links-list">
+          <a href="tour.html" class="np-menu-page-link" data-keywords="tour trek expedition k2 karakoram trails hiking">
+            <div class="np-menu-page-left">
+              <span class="np-menu-page-icon">🏔️</span>
+              <div class="np-menu-page-info">
+                <div class="np-menu-page-name">Tours & Treks Directory</div>
+                <div class="np-menu-page-desc">Curated Karakoram & Himalayan expeditions</div>
+              </div>
+            </div>
+            <span class="np-menu-page-badge">Tours</span>
+          </a>
+
+          <a href="destination.html" class="np-menu-page-link" data-keywords="destinations hunza skardu naltar swat kaghan valleys">
+            <div class="np-menu-page-left">
+              <span class="np-menu-page-icon">📍</span>
+              <div class="np-menu-page-info">
+                <div class="np-menu-page-name">Top Destinations</div>
+                <div class="np-menu-page-desc">Guides to Northern Pakistan's most iconic valleys</div>
+              </div>
+            </div>
+            <span class="np-menu-page-badge">Guide</span>
+          </a>
+
+          <a href="../index.html" class="np-menu-page-link" data-keywords="home main landing basecamp portal index">
+            <div class="np-menu-page-left">
+              <span class="np-menu-page-icon">⛺</span>
+              <div class="np-menu-page-info">
+                <div class="np-menu-page-name">Home Basecamp</div>
+                <div class="np-menu-page-desc">Central website landing portal & highlights</div>
+              </div>
+            </div>
+            <span class="np-menu-page-badge">Home</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Group 3: Mountain Dining & Cuisine (3 Pages) -->
+      <section class="np-menu-category">
+        <div class="np-menu-category-header">
+          <span class="np-menu-category-title">🍲 Mountain Dining & Cuisine</span>
+          <span class="np-menu-category-count">3 Pages</span>
+        </div>
+        <div class="np-menu-links-list">
+          <a href="../dining.html" class="np-menu-page-link" data-keywords="dining food cuisine trout local restaurant cafe">
+            <div class="np-menu-page-left">
+              <span class="np-menu-page-icon">🍽️</span>
+              <div class="np-menu-page-info">
+                <div class="np-menu-page-name">Mountain Dining</div>
+                <div class="np-menu-page-desc">Regional organic cuisine, fresh trout & tea houses</div>
+              </div>
+            </div>
+            <span class="np-menu-page-badge">Dining</span>
+          </a>
+
+          <a href="../meal-planner.html" class="np-menu-page-link" data-keywords="meal planner nutrition diet rations high altitude trek">
+            <div class="np-menu-page-left">
+              <span class="np-menu-page-icon">🥗</span>
+              <div class="np-menu-page-info">
+                <div class="np-menu-page-name">Trek Meal Planner</div>
+                <div class="np-menu-page-desc">Day-by-day expedition calorie & nutrition planner</div>
+              </div>
+            </div>
+            <span class="np-menu-page-badge">Planner</span>
+          </a>
+
+          <a href="../snacks.html" class="np-menu-page-link" data-keywords="snacks trail refreshment energy tea apricot dried fruit">
+            <div class="np-menu-page-left">
+              <span class="np-menu-page-icon">☕</span>
+              <div class="np-menu-page-info">
+                <div class="np-menu-page-name">Trail Snacks & Drinks</div>
+                <div class="np-menu-page-desc">High-altitude stamina snacks, walnuts & herbal teas</div>
+              </div>
+            </div>
+            <span class="np-menu-page-badge">Snacks</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Group 4: Transport & Vehicle Logistics (2 Pages) -->
+      <section class="np-menu-category">
+        <div class="np-menu-category-header">
+          <span class="np-menu-category-title">🚙 Transport & High-Altitude Logistics</span>
+          <span class="np-menu-category-count">2 Pages</span>
+        </div>
+        <div class="np-menu-links-list">
+          <a href="transport.html" class="np-menu-page-link" data-keywords="transport jeep car rental 4x4 prado driver airport">
+            <div class="np-menu-page-left">
+              <span class="np-menu-page-icon">🚙</span>
+              <div class="np-menu-page-info">
+                <div class="np-menu-page-name">4x4 Transport & Rentals</div>
+                <div class="np-menu-page-desc">Rugged vehicles, airport transfers & route drivers</div>
+              </div>
+            </div>
+            <span class="np-menu-page-badge">Transport</span>
+          </a>
+
+          <a href="hotel-details.html" class="np-menu-page-link" data-keywords="hotel details alternative luxury chalet stays">
+            <div class="np-menu-page-left">
+              <span class="np-menu-page-icon">🏛️</span>
+              <div class="np-menu-page-info">
+                <div class="np-menu-page-name">Hotel Showcase</div>
+                <div class="np-menu-page-desc">Extended property amenities & partner view</div>
+              </div>
+            </div>
+            <span class="np-menu-page-badge">Hotels</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Group 5: Traveler Support & Community (4 Pages) -->
+      <section class="np-menu-category">
+        <div class="np-menu-category-header">
+          <span class="np-menu-category-title">ℹ️ Traveler Resources & Community</span>
+          <span class="np-menu-category-count">4 Pages</span>
+        </div>
+        <div class="np-menu-links-list">
+          <a href="about-contact.html" class="np-menu-page-link" data-keywords="about team mission story contact northpeak eco">
+            <div class="np-menu-page-left">
+              <span class="np-menu-page-icon">ℹ️</span>
+              <div class="np-menu-page-info">
+                <div class="np-menu-page-name">About NorthPeak & Team</div>
+                <div class="np-menu-page-desc">Our roots, mountain team & eco-pledge</div>
+              </div>
+            </div>
+            <span class="np-menu-page-badge">About</span>
+          </a>
+
+          <a href="about-contact.html#contact" class="np-menu-page-link" data-keywords="contact help desk phone email basecamp address">
+            <div class="np-menu-page-left">
+              <span class="np-menu-page-icon">📞</span>
+              <div class="np-menu-page-info">
+                <div class="np-menu-page-name">Contact & Basecamp Desk</div>
+                <div class="np-menu-page-desc">Direct communications, email inquiries & desk</div>
+              </div>
+            </div>
+            <span class="np-menu-page-badge">Contact</span>
+          </a>
+
+          <a href="faqs.html" class="np-menu-page-link" data-keywords="faqs help questions permits winter gear health weather advice">
+            <div class="np-menu-page-left">
+              <span class="np-menu-page-icon">❓</span>
+              <div class="np-menu-page-info">
+                <div class="np-menu-page-name">High-Altitude FAQs</div>
+                <div class="np-menu-page-desc">Weather advisories, packing checklists & permit rules</div>
+              </div>
+            </div>
+            <span class="np-menu-page-badge">Help</span>
+          </a>
+
+          <a href="reviews-gallery.html" class="np-menu-page-link" data-keywords="reviews gallery photos testimonials travelers stories">
+            <div class="np-menu-page-left">
+              <span class="np-menu-page-icon">📸</span>
+              <div class="np-menu-page-info">
+                <div class="np-menu-page-name">Reviews & Photo Gallery</div>
+                <div class="np-menu-page-desc">Traveler visual stories & verified feedback</div>
+              </div>
+            </div>
+            <span class="np-menu-page-badge">Gallery</span>
+          </a>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Offcanvas Footer with Quick Helpline -->
+    <div class="np-offcanvas-footer">
+      <div class="np-menu-helpline-box">
+        <div>
+          <div class="small text-white-50" style="font-size: 0.72rem; text-transform: uppercase;">24/7 Northern Helpline</div>
+          <a href="tel:+925811450920">+92 5811 450920</a>
+        </div>
+        <a href="stay-reservation.html" class="btn btn-sm btn-outline-light rounded-pill px-3">
+          Book Stay
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ======================================================================
+         HERO SECTION: Page title and prototype disclaimer
+         ====================================================================== -->
+    <section class="np-res-hero" aria-labelledby="resHeroTitle">
+      <div class="container position-relative" style="z-index: 2;">
+        
+        <!-- Navigation Breadcrumb -->
+        <div class="np-res-breadcrumb mb-2">
+          <a href="stays-directory.html" class="text-white-50">Stays Directory</a>
+          <span class="text-white-50 mx-2">/</span>
+          <a href="room-details.html" class="text-white-50">Room Details</a>
+          <span class="text-white-50 mx-2">/</span>
+          <span class="text-white">Reservation Checkout</span>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+          <div>
+            <h1 id="resHeroTitle" class="np-res-hero-title">
+              Complete Your Mountain Reservation
+            </h1>
+            <p class="np-res-hero-subtitle">
+              Follow our 3-step checkout to lock in your alpine room, select bespoke mountain extras, and secure your booking reference.
+            </p>
+          </div>
+
+          <!-- Prototype Demonstration Badge -->
+          <div class="np-prototype-badge" role="note">
+            <span class="np-prototype-dot"></span>
+            <div>
+              <strong>Prototype Demonstration</strong>
+              <div class="small">No real payment will be charged</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Mountain Silhouette Divider -->
+      <div class="np-hero-silhouette" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+          <polygon points="0,90 0,45 120,20 280,62 430,15 620,70 780,25 940,68 1120,18 1280,60 1440,30 1440,90" fill="#064e3b" opacity="0.9" />
+          <polygon points="0,90 0,60 180,30 340,75 510,35 680,80 860,32 1030,78 1220,38 1360,70 1440,50 1440,90" fill="#09192b" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MAIN CONTENT: 3-Step Form on Left, Sticky Live Price Summary on Right
+         ====================================================================== -->
+    <section class="container np-res-main-section" aria-label="Reservation Form and Live Summary">
+      <div class="row g-4">
+        
+        <!-- LEFT COLUMN (col-lg-8): Form Steps & Confirmation -->
+        <div class="col-lg-8">
+
+          <!-- 3-Step Progress Indicator -->
+          <nav class="np-step-progress" aria-label="Reservation progress steps">
+            <ol class="np-step-list">
+              <li id="stepIndicator1" class="np-step-item active">
+                <span class="np-step-circle">1</span>
+                <span class="np-step-text">
+                  <span class="np-step-label">Step 1</span>
+                  <span class="np-step-title">Your Stay</span>
+                </span>
+              </li>
+              <li class="np-step-divider" aria-hidden="true"></li>
+              <li id="stepIndicator2" class="np-step-item">
+                <span class="np-step-circle">2</span>
+                <span class="np-step-text">
+                  <span class="np-step-label">Step 2</span>
+                  <span class="np-step-title">Guest Details</span>
+                </span>
+              </li>
+              <li class="np-step-divider" aria-hidden="true"></li>
+              <li id="stepIndicator3" class="np-step-item">
+                <span class="np-step-circle">3</span>
+                <span class="np-step-text">
+                  <span class="np-step-label">Step 3</span>
+                  <span class="np-step-title">Review & Confirm</span>
+                </span>
+              </li>
+            </ol>
+          </nav>
+
+          <!-- ==============================================================
+               STEP 1: YOUR STAY PANEL
+               ============================================================== -->
+          <div id="step1Panel" class="np-step-card" role="region" aria-labelledby="step1Heading">
+            <div class="np-step-header">
+              <h2 id="step1Heading" class="np-step-heading">
+                <span>1. Customize Your Stay</span>
+              </h2>
+              <p class="np-step-desc">
+                Select your mountain lodge, room type, check-in dates, and party size. Change the hotel anytime to see available room options.
+              </p>
+            </div>
+
+            <!-- Amber Winter Warning Banner (conditionally displayed) -->
+            <div id="winterWarningAlert" class="np-alert-warning d-none" role="alert" aria-live="polite">
+              <div class="d-flex gap-3 align-items-start">
+                <span class="np-alert-icon">⚠️</span>
+                <div>
+                  <strong>Winter Seasonal Closure Advisory:</strong>
+                  <div id="winterWarningMsg" class="mt-1">
+                    This hotel is closed from December through February due to heavy snow and high-altitude road closures. Access resumes in spring.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <form id="step1Form" novalidate>
+              <div class="row g-3">
+                
+                <!-- Hotel Selection -->
+                <div class="col-md-6">
+                  <div class="np-field-group">
+                    <label for="stayHotelSelect" class="np-field-label">Selected Mountain Lodge</label>
+                    <select id="stayHotelSelect" class="np-select" required aria-describedby="hotelHelp">
+                      <!-- Populated dynamically by JS from HOTELS -->
+                    </select>
+                    <div id="hotelHelp" class="np-field-hint">Changing hotel reloads available rooms & rates</div>
+                  </div>
+                </div>
+
+                <!-- Room Type Selection -->
+                <div class="col-md-6">
+                  <div class="np-field-group">
+                    <label for="stayRoomSelect" class="np-field-label">Room Type & Tier</label>
+                    <select id="stayRoomSelect" class="np-select" required aria-describedby="roomHelp">
+                      <!-- Populated dynamically based on selected hotel -->
+                    </select>
+                    <div id="roomHelp" class="np-field-hint">Includes bed type, room size & max capacity</div>
+                  </div>
+                </div>
+
+                <!-- Check-in Date -->
+                <div class="col-md-6">
+                  <div class="np-field-group">
+                    <label for="stayCheckin" class="np-field-label">Check-in Date</label>
+                    <input type="date" id="stayCheckin" class="np-input" required aria-describedby="checkinHelp" />
+                    <div id="checkinHelp" class="np-field-hint">Check-in time starts at 14:00</div>
+                  </div>
+                </div>
+
+                <!-- Check-out Date -->
+                <div class="col-md-6">
+                  <div class="np-field-group">
+                    <label for="stayCheckout" class="np-field-label">Check-out Date</label>
+                    <input type="date" id="stayCheckout" class="np-input" required aria-describedby="checkoutHelp" />
+                    <div id="checkoutHelp" class="np-field-hint">Minimum 1 night stay required</div>
+                  </div>
+                </div>
+
+                <!-- Total Guests -->
+                <div class="col-md-6">
+                  <div class="np-field-group">
+                    <label for="stayGuests" class="np-field-label">Guests</label>
+                    <select id="stayGuests" class="np-select" required>
+                      <option value="1">1 Guest</option>
+                      <option value="2" selected>2 Guests</option>
+                      <option value="3">3 Guests</option>
+                      <option value="4">4 Guests</option>
+                      <option value="5">5 Guests</option>
+                      <option value="6">6 Guests</option>
+                    </select>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Capacity & Party Status Bar -->
+              <div class="np-capacity-status-bar mt-3" id="capacityStatusBar">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                  <div>
+                    <span class="text-muted">Total Party Size:</span>
+                    <strong id="totalGuestsDisplay" class="ms-1">2 Guests</strong>
+                  </div>
+                  <div>
+                    <span class="text-muted">Room Capacity:</span>
+                    <strong id="roomCapacityDisplay" class="ms-1">Up to 2 Guests</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Inline Step 1 Validation Message -->
+              <div id="step1ValidationAlert" class="np-inline-error d-none mt-3" role="alert" aria-live="assertive"></div>
+
+              <!-- Optional Extras Section -->
+              <div class="np-extras-section mt-4 pt-3 border-top">
+                <h3 class="np-subheading mb-2">Optional Mountain Extras</h3>
+                <p class="text-muted small mb-3">Add curated alpine perks to make your stay even more seamless and memorable.</p>
+
+                <div class="np-extras-grid">
+                  
+                  <!-- Breakfast Extra -->
+                  <label class="np-extra-checkbox-card" for="extraBreakfast">
+                    <input type="checkbox" id="extraBreakfast" class="np-checkbox" />
+                    <div class="np-extra-info">
+                      <div class="np-extra-title">
+                        <span>🥞 Organic Mountain Breakfast Buffet</span>
+                        <span class="np-extra-tag">Rs. 1,500 / guest / night</span>
+                      </div>
+                      <p class="np-extra-desc">
+                        Daily hot traditional breakfast: farm eggs, fresh apricot jam, local walnut bread, and spiced Karakoram chai.
+                      </p>
+                    </div>
+                  </label>
+
+                  <!-- Airport Pickup Extra -->
+                  <label class="np-extra-checkbox-card" for="extraAirport">
+                    <input type="checkbox" id="extraAirport" class="np-checkbox" />
+                    <div class="np-extra-info">
+                      <div class="np-extra-title">
+                        <span>🚙 Dedicated 4x4 / Airport Pickup</span>
+                        <span class="np-extra-tag">Rs. 5,500 one-way flat</span>
+                      </div>
+                      <p class="np-extra-desc">
+                        Private chauffeured 4x4 Prado or HiAce pickup from Skardu or Gilgit Airport directly to the lodge gate.
+                      </p>
+                    </div>
+                  </label>
+
+                  <!-- Extra Bed Extra -->
+                  <label class="np-extra-checkbox-card" for="extraBed">
+                    <input type="checkbox" id="extraBed" class="np-checkbox" />
+                    <div class="np-extra-info">
+                      <div class="np-extra-title">
+                        <span>🛏️ Rollaway Extra Bed & Quilt</span>
+                        <span class="np-extra-tag">Rs. 3,000 / night</span>
+                      </div>
+                      <p class="np-extra-desc">
+                        Comfortable rollaway sprung mattress with thick down duvet and heated fleece blanket for an extra guest.
+                      </p>
+                    </div>
+                  </label>
+
+                </div>
+              </div>
+
+              <!-- Step 1 Actions -->
+              <div class="np-step-actions mt-4 pt-3 border-top d-flex justify-content-end">
+                <button type="button" id="btnToStep2" class="np-btn np-btn-primary">
+                  Continue to Guest Details →
+                </button>
+              </div>
+
+            </form>
+          </div>
+
+          <!-- ==============================================================
+               STEP 2: GUEST DETAILS PANEL
+               ============================================================== -->
+          <div id="step2Panel" class="np-step-card d-none" role="region" aria-labelledby="step2Heading">
+            <div class="np-step-header">
+              <h2 id="step2Heading" class="np-step-heading">
+                <span>2. Lead Guest & Party Details</span>
+              </h2>
+              <p class="np-step-desc">
+                Provide contact details for the primary guest and names for all accompanying party members.
+              </p>
+            </div>
+
+            <!-- Inline Step 2 Validation Message -->
+            <div id="step2ValidationAlert" class="np-inline-error d-none mb-3" role="alert" aria-live="assertive"></div>
+
+            <form id="step2Form" novalidate>
+              <div class="row g-3">
+                
+                <!-- Lead Guest Full Name -->
+                <div class="col-md-6">
+                  <div class="np-field-group">
+                    <label for="leadGuestName" class="np-field-label">Lead Guest Full Name <span class="text-danger">*</span></label>
+                    <input type="text" id="leadGuestName" class="np-input" placeholder="e.g. Bilal Farooq" required aria-required="true" />
+                    <div class="np-field-error" id="leadGuestNameError"></div>
+                  </div>
+                </div>
+
+                <!-- Email Address -->
+                <div class="col-md-6">
+                  <div class="np-field-group">
+                    <label for="leadGuestEmail" class="np-field-label">Email Address <span class="text-danger">*</span></label>
+                    <input type="email" id="leadGuestEmail" class="np-input" placeholder="e.g. bilal@example.pk" required aria-required="true" />
+                    <div class="np-field-error" id="leadGuestEmailError"></div>
+                  </div>
+                </div>
+
+                <!-- Pakistani Mobile Number -->
+                <div class="col-md-6">
+                  <div class="np-field-group">
+                    <label for="leadGuestPhone" class="np-field-label">Pakistani Mobile (+92 3XX XXXXXXX) <span class="text-danger">*</span></label>
+                    <input type="tel" id="leadGuestPhone" class="np-input" placeholder="+92 300 1234567" required aria-required="true" />
+                    <div class="np-field-hint">Format: +92 300 1234567 or 0300 1234567</div>
+                    <div class="np-field-error" id="leadGuestPhoneError"></div>
+                  </div>
+                </div>
+
+                <!-- Optional CNIC -->
+                <div class="col-md-6">
+                  <div class="np-field-group">
+                    <label for="leadGuestCnic" class="np-field-label">Pakistani CNIC / National ID <span class="text-muted">(Optional)</span></label>
+                    <input type="text" id="leadGuestCnic" class="np-input" placeholder="12345-1234567-1" maxlength="15" />
+                    <div class="np-field-hint">Format: 12345-1234567-1 (13 digits)</div>
+                    <div class="np-field-error" id="leadGuestCnicError"></div>
+                  </div>
+                </div>
+
+                <!-- Nationality -->
+                <div class="col-md-6">
+                  <div class="np-field-group">
+                    <label for="leadGuestNationality" class="np-field-label">Nationality <span class="text-danger">*</span></label>
+                    <select id="leadGuestNationality" class="np-select" required>
+                      <option value="Pakistani" selected>Pakistani</option>
+                      <option value="Overseas Pakistani">Overseas Pakistani</option>
+                      <option value="United States">United States</option>
+                      <option value="United Kingdom">United Kingdom</option>
+                      <option value="Canada">Canada</option>
+                      <option value="Australia">Australia</option>
+                      <option value="Germany">Germany</option>
+                      <option value="China">China</option>
+                      <option value="Other">Other Nationality</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Estimated Arrival Time -->
+                <div class="col-md-6">
+                  <div class="np-field-group">
+                    <label for="estimatedArrival" class="np-field-label">Estimated Arrival Time</label>
+                    <select id="estimatedArrival" class="np-select">
+                      <option value="14:00 - 16:00 (Standard Afternoon Check-in)" selected>14:00 - 16:00 (Standard Check-in)</option>
+                      <option value="16:00 - 18:00 (Late Afternoon)">16:00 - 18:00 (Late Afternoon)</option>
+                      <option value="18:00 - 20:00 (Evening Transit)">18:00 - 20:00 (Evening Transit)</option>
+                      <option value="After 20:00 (Late Mountain Arrival)">After 20:00 (Late Mountain Arrival)</option>
+                      <option value="Before 14:00 (Early Luggage Drop-off)">Before 14:00 (Early Luggage Drop-off)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Special Requests -->
+                <div class="col-12">
+                  <div class="np-field-group">
+                    <label for="specialRequests" class="np-field-label">Special Requests & Mountain Dietary Preferences <span class="text-muted">(Optional)</span></label>
+                    <textarea id="specialRequests" class="np-input" rows="3" placeholder="e.g. Ground floor room preferred, vegetarian food, need hot water flask on arrival, arriving via Babusar Top..."></textarea>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Dynamic Additional Guests Section -->
+              <div id="additionalGuestsSection" class="np-additional-guests-box mt-4 pt-3 border-top">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+                  <div class="d-flex align-items-center gap-2">
+                    <h3 class="np-subheading m-0">Accompanying Guests Names</h3>
+                    <span id="guestSlotsBadge" class="np-guest-slots-badge">0 / 0 Slots</span>
+                  </div>
+                  <button type="button" id="btnAddGuestField" class="np-btn np-btn-secondary np-btn-sm">
+                    + Add Guest Field
+                  </button>
+                </div>
+                <p class="text-muted small mb-2">
+                  Please specify names for security register & hotel mountain check-in logs.
+                </p>
+                <div id="guestSlotNotice" class="np-guest-slot-notice mb-3" aria-live="polite"></div>
+
+                <div id="additionalGuestsContainer" class="np-guests-dynamic-list">
+                  <!-- Dynamically populated by JS based on guests count or add/remove buttons -->
+                </div>
+              </div>
+
+              <!-- Step 2 Actions -->
+              <div class="np-step-actions mt-4 pt-3 border-top d-flex justify-content-between align-items-center">
+                <button type="button" id="btnBackToStep1" class="np-btn np-btn-secondary">
+                  ← Back to Stay Details
+                </button>
+                <button type="button" id="btnToStep3" class="np-btn np-btn-primary">
+                  Continue to Review & Confirm →
+                </button>
+              </div>
+
+            </form>
+          </div>
+
+          <!-- ==============================================================
+               STEP 3: REVIEW & CONFIRM PANEL
+               ============================================================== -->
+          <div id="step3Panel" class="np-step-card d-none" role="region" aria-labelledby="step3Heading">
+            <div class="np-step-header">
+              <h2 id="step3Heading" class="np-step-heading">
+                <span>3. Review & Confirm Reservation</span>
+              </h2>
+              <p class="np-step-desc">
+                Review your complete booking summary, select your preferred local payment method, and complete your reservation.
+              </p>
+            </div>
+
+            <!-- Prototype Notice Callout -->
+            <div class="np-alert-prototype mb-4">
+              <div class="d-flex gap-3 align-items-center">
+                <span class="fs-4">ℹ️</span>
+                <div>
+                  <strong>Prototype Simulation Mode:</strong>
+                  <div class="small">
+                    This reservation system is a demonstrator prototype for NorthPeak Tours. No credit cards or real banking transactions are executed. Your reservation reference and details will be saved to your browser session.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Summary Review Card -->
+            <div class="np-review-summary-card mb-4">
+              <h3 class="np-review-card-title">Stay & Guest Summary</h3>
+              
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="np-review-item">
+                    <span class="np-review-label">Mountain Lodge</span>
+                    <strong id="reviewHotelName" class="np-review-val">Karimabad Heritage Lodge</strong>
+                    <div id="reviewHotelLocation" class="text-muted small">Hunza Valley</div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="np-review-item">
+                    <span class="np-review-label">Room Type</span>
+                    <strong id="reviewRoomName" class="np-review-val">Standard Heritage Room</strong>
+                    <div id="reviewRoomBed" class="text-muted small">1 Queen Bed</div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="np-review-item">
+                    <span class="np-review-label">Stay Dates</span>
+                    <strong id="reviewDates" class="np-review-val">Check-in: ... | Check-out: ...</strong>
+                    <div id="reviewNights" class="text-muted small">2 Nights</div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="np-review-item">
+                    <span class="np-review-label">Party Size</span>
+                    <strong id="reviewGuests" class="np-review-val">2 Guests</strong>
+                  </div>
+                </div>
+
+                <div class="col-12"><hr class="my-1 border-light" /></div>
+
+                <div class="col-md-6">
+                  <div class="np-review-item">
+                    <span class="np-review-label">Lead Guest</span>
+                    <strong id="reviewLeadName" class="np-review-val">-</strong>
+                    <div id="reviewLeadContact" class="text-muted small">-</div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="np-review-item">
+                    <span class="np-review-label">CNIC & Nationality</span>
+                    <strong id="reviewLeadCnic" class="np-review-val">Not Provided</strong>
+                    <div id="reviewLeadNationality" class="text-muted small">Pakistani</div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="np-review-item">
+                    <span class="np-review-label">Estimated Arrival</span>
+                    <strong id="reviewArrival" class="np-review-val">14:00 - 16:00</strong>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="np-review-item">
+                    <span class="np-review-label">Additional Guests</span>
+                    <strong id="reviewAdditionalGuests" class="np-review-val">None</strong>
+                  </div>
+                </div>
+
+                <!-- Selected Extras -->
+                <div class="col-12">
+                  <div class="np-review-item">
+                    <span class="np-review-label">Selected Mountain Extras</span>
+                    <div id="reviewExtrasList" class="mt-1 small">None selected</div>
+                  </div>
+                </div>
+
+                <!-- Special Requests -->
+                <div class="col-12" id="reviewSpecialRequestsRow">
+                  <div class="np-review-item">
+                    <span class="np-review-label">Special Requests</span>
+                    <div id="reviewSpecialRequests" class="small text-muted italic">None</div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Payment Preferences -->
+            <div class="np-payment-section mb-4">
+              <h3 class="np-subheading mb-2">Payment Preference</h3>
+              <p class="text-muted small mb-3">Choose how you wish to settle your mountain stay upon arrival or prior to check-in:</p>
+
+              <div class="np-payment-options-grid">
+                
+                <!-- Option 1: Pay at Hotel -->
+                <label class="np-payment-card" for="payAtHotel">
+                  <input type="radio" name="paymentMethod" id="payAtHotel" value="Pay at Hotel" checked />
+                  <div class="np-payment-card-body">
+                    <div class="np-payment-card-header">
+                      <span class="np-payment-icon">🏨</span>
+                      <strong class="np-payment-name">Pay at Hotel</strong>
+                      <span class="np-payment-badge">Recommended</span>
+                    </div>
+                    <p class="np-payment-desc">
+                      Pay in PKR cash or credit/debit card upon front desk check-in at the property. No upfront deposit required.
+                    </p>
+                  </div>
+                </label>
+
+                <!-- Option 2: Bank Transfer -->
+                <label class="np-payment-card" for="payBankTransfer">
+                  <input type="radio" name="paymentMethod" id="payBankTransfer" value="Bank Transfer" />
+                  <div class="np-payment-card-body">
+                    <div class="np-payment-card-header">
+                      <span class="np-payment-icon">🏦</span>
+                      <strong class="np-payment-name">Bank Transfer (Raast / IBFT)</strong>
+                    </div>
+                    <p class="np-payment-desc">
+                      Transfer via 1Link or Raast to NorthPeak Tours Pvt Ltd (Meezan Bank / HBL). Account details provided in voucher.
+                    </p>
+                  </div>
+                </label>
+
+                <!-- Option 3: JazzCash -->
+                <label class="np-payment-card" for="payJazzCash">
+                  <input type="radio" name="paymentMethod" id="payJazzCash" value="JazzCash / Mobile Wallet" />
+                  <div class="np-payment-card-body">
+                    <div class="np-payment-card-header">
+                      <span class="np-payment-icon">📱</span>
+                      <strong class="np-payment-name">JazzCash / EasyPaisa</strong>
+                    </div>
+                    <p class="np-payment-desc">
+                      Pay via instant Pakistan mobile wallet till number or scanned merchant QR code.
+                    </p>
+                  </div>
+                </label>
+
+              </div>
+            </div>
+
+            <!-- Terms & Conditions Checkbox -->
+            <div class="np-terms-box p-3 mb-4 rounded border bg-light">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="termsAgree" required />
+                <label class="form-check-label small" for="termsAgree">
+                  I agree to NorthPeak Tours' <strong class="text-primary">Booking Terms</strong>, high-altitude road transit advisories, and the hotel's cancellation policy. I understand this is a prototype demonstration and no real payment will be deducted.
+                </label>
+              </div>
+              <div class="np-field-error" id="termsAgreeError"></div>
+            </div>
+
+            <!-- Inline Step 3 Validation Message -->
+            <div id="step3ValidationAlert" class="np-inline-error d-none mb-3" role="alert" aria-live="assertive"></div>
+
+            <!-- Step 3 Actions -->
+            <div class="np-step-actions d-flex justify-content-between align-items-center">
+              <button type="button" id="btnBackToStep2" class="np-btn np-btn-secondary">
+                ← Back to Guest Details
+              </button>
+              <button type="button" id="btnConfirmReservation" class="np-btn np-btn-primary np-btn-confirm">
+                <span class="np-btn-text">Confirm & Reserve Stay</span>
+                <span class="np-btn-icon">✓</span>
+              </button>
+            </div>
+
+          </div>
+
+          <!-- ==============================================================
+               CONFIRMATION PANEL (Displayed after successful submission)
+               ============================================================== -->
+          <div id="confirmationPanel" class="np-confirmation-card d-none" role="region" aria-labelledby="confirmHeading">
+            
+            <div class="np-confirmation-header text-center">
+              <div class="np-confirm-check-badge">✓</div>
+              <h2 id="confirmHeading" class="np-confirm-title">Reservation Confirmed!</h2>
+              <p class="np-confirm-subtitle">
+                Thank you for reserving with NorthPeak Tours. Your mountain booking is recorded in our central system.
+              </p>
+            </div>
+
+            <!-- Reference Banner -->
+            <div class="np-reference-banner">
+              <div class="np-reference-label">Reservation Reference</div>
+              <div class="d-flex align-items-center justify-content-center gap-3 mt-1">
+                <span id="confirmRefCode" class="np-reference-code">NP-STAY-XXXXXX</span>
+                <button type="button" id="btnCopyRef" class="np-btn np-btn-secondary np-btn-sm" title="Copy reference code">
+                  Copy
+                </button>
+              </div>
+              <div class="np-reference-hint">Keep this code to look up or manage your booking anytime.</div>
+            </div>
+
+            <!-- Printable Voucher Details -->
+            <div class="np-voucher-details mt-4">
+              <div class="np-voucher-row">
+                <span class="np-voucher-label">Property:</span>
+                <span id="voucherHotel" class="np-voucher-val">Karimabad Heritage Lodge</span>
+              </div>
+              <div class="np-voucher-row">
+                <span class="np-voucher-label">Room Tier:</span>
+                <span id="voucherRoom" class="np-voucher-val">Standard Heritage Room</span>
+              </div>
+              <div class="np-voucher-row">
+                <span class="np-voucher-label">Dates:</span>
+                <span id="voucherDates" class="np-voucher-val">-</span>
+              </div>
+              <div class="np-voucher-row">
+                <span class="np-voucher-label">Party:</span>
+                <span id="voucherGuests" class="np-voucher-val">-</span>
+              </div>
+              <div class="np-voucher-row">
+                <span class="np-voucher-label">Lead Guest:</span>
+                <span id="voucherLead" class="np-voucher-val">-</span>
+              </div>
+              <div class="np-voucher-row">
+                <span class="np-voucher-label">Contact:</span>
+                <span id="voucherContact" class="np-voucher-val">-</span>
+              </div>
+              <div class="np-voucher-row">
+                <span class="np-voucher-label">Payment Method:</span>
+                <span id="voucherPayment" class="np-voucher-val">-</span>
+              </div>
+              <div class="np-voucher-row np-voucher-total-row">
+                <span class="np-voucher-label">Grand Total:</span>
+                <span id="voucherTotal" class="np-voucher-val text-success fw-bold">Rs. 0</span>
+              </div>
+              <div class="np-voucher-row">
+                <span class="np-voucher-label">Status:</span>
+                <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1">Confirmed</span>
+              </div>
+            </div>
+
+            <!-- Prototype Notice -->
+            <div class="text-center text-muted small my-3">
+              Prototype Note: Stored in browser local storage. Print voucher for presentation at lodge check-in.
+            </div>
+
+            <!-- Confirmation Action Buttons -->
+            <div class="np-confirm-actions d-flex flex-wrap gap-2 justify-content-center mt-4">
+              <button type="button" id="btnPrintVoucher" class="np-btn np-btn-primary">
+                🖨️ Print Reservation Voucher
+              </button>
+              <button type="button" id="btnBookAnother" class="np-btn np-btn-secondary">
+                Book Another Stay
+              </button>
+              <a href="stays-directory.html" class="np-btn np-btn-outline-navy">
+                Back to Stays Directory
+              </a>
+            </div>
+
+          </div>
+
+          <!-- ==============================================================
+               "FIND MY RESERVATION" SECTION
+               ============================================================== -->
+          <section class="np-find-reservation-card mt-5" aria-labelledby="findResHeading">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="fs-4">🔍</span>
+              <h2 id="findResHeading" class="np-subheading m-0">Find My Reservation</h2>
+            </div>
+            <p class="text-muted small mb-3">
+              Already have a reservation? Enter your reference number and email to view, print, or cancel your booking.
+            </p>
+
+            <form id="findResForm" novalidate>
+              <div class="row g-2">
+                <div class="col-md-5">
+                  <input type="text" id="lookupRefInput" class="np-input" placeholder="e.g. NP-STAY-K9X2B4" required aria-label="Reservation Reference Number" />
+                </div>
+                <div class="col-md-5">
+                  <input type="email" id="lookupEmailInput" class="np-input" placeholder="e.g. bilal@example.pk" required aria-label="Guest Email Address" />
+                </div>
+                <div class="col-md-2">
+                  <button type="submit" class="np-btn np-btn-navy w-100" id="btnLookup">
+                    Find
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <!-- Lookup Result Container -->
+            <div id="lookupResultContainer" class="mt-3 d-none" aria-live="polite">
+              <!-- Rendered dynamically by JS -->
+            </div>
+          </section>
+
+        </div>
+
+        <!-- RIGHT COLUMN (col-lg-4): Sticky Live Pricing Summary Sidebar -->
+        <aside class="col-lg-4" aria-label="Reservation Sticky Live Summary">
+          <div class="np-sticky-res-sidebar">
+            
+            <div class="np-sidebar-header">
+              <h2 class="np-sidebar-title">Stay Live Summary</h2>
+              <span class="np-sidebar-badge">Real-Time Pricing</span>
+            </div>
+
+            <!-- Property Preview Card -->
+            <div class="np-sidebar-property-card">
+              <img id="sidebarHotelPhoto" src="../images/karimabad-heritage-lodge.jpg" alt="Selected Hotel Exterior" class="np-sidebar-thumb" />
+              <div class="np-sidebar-prop-info">
+                <h3 id="sidebarHotelName" class="np-sidebar-hotel-name">Karimabad Heritage Lodge</h3>
+                <div id="sidebarHotelLocation" class="np-sidebar-hotel-loc">📍 Hunza Valley</div>
+              </div>
+            </div>
+
+            <!-- Selected Room Pill -->
+            <div class="np-sidebar-room-box">
+              <div class="np-sidebar-room-tier-label">Selected Room Tier</div>
+              <div id="sidebarRoomName" class="np-sidebar-room-name">Standard Heritage Room</div>
+              <div id="sidebarRoomMeta" class="np-sidebar-room-meta">1 Queen Bed • Max 2 Guests</div>
+            </div>
+
+            <!-- Stay Specs Pill -->
+            <div class="np-sidebar-specs-row">
+              <div class="np-sidebar-spec">
+                <span class="np-sidebar-spec-label">Check-in</span>
+                <strong id="sidebarCheckinDisplay">Dec 5, 2026</strong>
+              </div>
+              <div class="np-sidebar-spec">
+                <span class="np-sidebar-spec-label">Check-out</span>
+                <strong id="sidebarCheckoutDisplay">Dec 7, 2026</strong>
+              </div>
+              <div class="np-sidebar-spec">
+                <span class="np-sidebar-spec-label">Duration</span>
+                <strong id="sidebarNightsDisplay">2 Nights</strong>
+              </div>
+              <div class="np-sidebar-spec">
+                <span class="np-sidebar-spec-label">Guests</span>
+                <strong id="sidebarGuestsDisplay">2 Guests</strong>
+              </div>
+            </div>
+
+            <!-- Itemized Cost Breakdown from calculateStayTotal() -->
+            <div class="np-price-summary-box mt-3">
+              <div class="np-price-summary-title">
+                Itemised Cost Breakdown
+              </div>
+
+              <!-- Nights & Base Rate -->
+              <div class="np-price-row">
+                <span>Room Subtotal (<span id="priceNights">2 nights</span>)</span>
+                <span id="priceRoomSubtotal" class="fw-bold">Rs. 36,000</span>
+              </div>
+
+              <!-- Seasonal Surcharge (conditional) -->
+              <div id="seasonRow" class="np-price-row surcharge d-none">
+                <span id="seasonLabel">Season Surcharge</span>
+                <span id="seasonCost">+ Rs. 0</span>
+              </div>
+
+              <!-- Long-stay Discount (conditional) -->
+              <div id="discountRow" class="np-price-row discount d-none">
+                <span id="discountLabel">Long Stay Discount</span>
+                <span id="discountAmount">- Rs. 0</span>
+              </div>
+
+              <!-- Extras Breakdown (conditional) -->
+              <div id="extrasSummaryContainer" class="d-none">
+                <!-- Injected dynamically -->
+              </div>
+
+              <!-- Taxes & Tourism Levy -->
+              <div class="np-price-row">
+                <span>Taxes & Tourism Levy (5%)</span>
+                <span id="priceTax">Rs. 1,800</span>
+              </div>
+
+              <hr class="np-price-divider" />
+
+              <!-- Grand Total -->
+              <div class="np-price-total-row">
+                <span class="np-grand-total-label">Grand Total</span>
+                <span id="grandTotal" class="np-grand-total-val text-success">Rs. 37,800</span>
+              </div>
+            </div>
+
+            <!-- Assistance / Help Card -->
+            <div class="np-sidebar-help-card mt-3">
+              <div class="d-flex align-items-center gap-2">
+                <span>📞</span>
+                <span class="fw-bold small">Northern Basecamp Desk</span>
+              </div>
+              <div class="small text-muted mt-1">
+                Assistance with 4x4 snow transit, special diets, or road conditions: <strong>+92 5811 450920</strong>
+              </div>
+            </div>
+
+          </div>
+        </aside>
+
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ======================================================================
+       SAVED STAYS MODAL (Identical across pages)
+       ====================================================================== -->
+  <div class="modal fade np-modal" id="savedStaysModal" tabindex="-1" aria-labelledby="savedStaysModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="savedStaysModalLabel">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#059669">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            Saved Stays (<span class="np-saved-count">0</span>)
+          </h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="savedListContainer">
+            <!-- Populated dynamically by js/hotels-data.js -->
+          </div>
+        </div>
+        <div class="modal-footer justify-content-between">
+          <button type="button" id="clearSavedBtn" class="np-btn np-btn-danger np-btn-sm">
+            Clear All Saved
+          </button>
+          <button type="button" class="np-btn np-btn-secondary np-btn-sm" data-bs-dismiss="modal">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ======================================================================
+       SHARED FOOTER (Dark navy, 3 columns, identical across pages)
+       ====================================================================== -->
+  <footer class="np-footer">
+    <div class="container">
+      <div class="row g-4">
+        
+        <!-- Column 1: Brand & Description -->
+        <div class="col-lg-4 col-md-6">
+          <div class="np-footer-brand">
+            NorthPeak <span>Tours</span>
+          </div>
+          <p class="np-footer-desc">
+            Curated authentic mountain stays and eco-expeditions across the Karakoram, Western Himalayas, and Hindukush valleys of Pakistan.
+          </p>
+          <p class="mb-1" style="font-size: 0.9rem;">
+            <strong>Inquiries:</strong> <a href="mailto:info@northpeaktours.pk" class="text-decoration-underline" style="color: #cbd5e1;">info@northpeaktours.pk</a>
+          </p>
+          <p class="mb-0" style="font-size: 0.9rem;">
+            <strong>Reservations:</strong> <a href="mailto:bookings@northpeaktours.pk" class="text-decoration-underline" style="color: #cbd5e1;">bookings@northpeaktours.pk</a>
+          </p>
+        </div>
+
+        <!-- Column 2: Quick Navigation -->
+        <div class="col-lg-3 col-md-6 ps-lg-4">
+          <h3 class="np-footer-heading">Quick Navigation</h3>
+          <ul class="np-footer-links">
+            <li><a href="stays-directory.html">Stays Directory</a></li>
+            <li><a href="room-details.html">Room Details</a></li>
+            <li><a href="stay-reservation.html">Stay Reservation</a></li>
+            <li><a href="tour.html">Tours & Treks</a></li>
+            <li><a href="destination.html">Top Destinations</a></li>
+            <li><a href="../dining.html">Mountain Dining</a></li>
+            <li><a href="transport.html">4x4 Transport</a></li>
+            <li><a href="about-contact.html">About Us & Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Northern Helpline -->
+        <div class="col-lg-5 col-md-12">
+          <h3 class="np-footer-heading">Northern Helpline</h3>
+          <div class="np-helpline-box">
+            <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8;">
+              Gilgit & Skardu Basecamp Desk
+            </div>
+            <div class="np-helpline-num">
+              +92 5811 450920
+            </div>
+            <div style="font-size: 0.85rem; color: #cbd5e1; margin-top: 0.25rem;">
+              Safety & Emergency: <a href="mailto:safety@northpeaktours.pk" style="color: #6ee7b7;">safety@northpeaktours.pk</a>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <span style="font-size: 0.88rem; color: #cbd5e1;">Connect With Us:</span>
+            <div class="np-social-links m-0">
+              <a href="https://facebook.com" class="np-social-btn" aria-label="Visit NorthPeak Tours Facebook" target="_blank" rel="noopener noreferrer">FB</a>
+              <a href="https://instagram.com" class="np-social-btn" aria-label="Visit NorthPeak Tours Instagram" target="_blank" rel="noopener noreferrer">IG</a>
+              <a href="https://x.com" class="np-social-btn" aria-label="Visit NorthPeak Tours X" target="_blank" rel="noopener noreferrer">X</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <hr class="np-footer-divider" />
+
+      <!-- Copyright Line -->
+      <div class="np-footer-copy">
+        &copy; 2026 NorthPeak Tours. All rights reserved. Built for Northern Pakistan mountain hospitality.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Application Scripts -->
+  <script src="../js/hotels-data.js"></script>
+  <script src="../js/stay-reservation.js"></script>
+  <script src="../js/navigation.js"></script>
+</body>
+</html>

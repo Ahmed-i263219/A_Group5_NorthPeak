@@ -1,0 +1,1049 @@
+/* ==========================================================================
+   css/stay-reservation.css
+   Styles for the 3-step Stay Reservation flow, sticky sidebar,
+   validation errors, confirmation voucher, and print layout.
+   ========================================================================== */
+
+/* 1. Hero on Reservation Page */
+.np-res-hero {
+  position: relative;
+  background: linear-gradient(135deg, var(--np-navy-deep) 0%, var(--np-navy) 40%, var(--np-green-forest) 90%, var(--np-green-emerald) 100%);
+  color: #ffffff;
+  padding: 2.25rem 0 4.75rem;
+  overflow: hidden;
+}
+
+.np-res-breadcrumb {
+  font-size: 0.88rem;
+  font-family: var(--np-font-heading);
+  font-weight: 500;
+}
+
+.np-res-breadcrumb a {
+  text-decoration: none;
+  transition: var(--np-transition);
+}
+
+.np-res-breadcrumb a:hover {
+  color: #93c5fd !important;
+}
+
+.np-res-hero-title {
+  color: #ffffff;
+  font-size: clamp(1.85rem, 3.8vw, 2.6rem);
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.025em;
+}
+
+.np-res-hero-subtitle {
+  color: #cbd5e1;
+  font-size: 0.98rem;
+  max-width: 680px;
+  margin-bottom: 0;
+  line-height: 1.55;
+}
+
+/* Prototype Demonstration Badge */
+.np-prototype-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fef3c7;
+  padding: 0.65rem 1rem;
+  border-radius: var(--np-radius-sm);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.np-prototype-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35);
+  display: inline-block;
+  animation: npPulse 2s infinite;
+}
+
+@keyframes npPulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+
+/* 2. Main Content & Section Offset */
+.np-res-main-section {
+  position: relative;
+  z-index: 2;
+  margin-top: -2.75rem;
+  padding-bottom: 4rem;
+}
+
+/* 3. 3-Step Progress Indicator */
+.np-step-progress {
+  background: var(--np-surface-white);
+  border: 1px solid var(--np-border-light);
+  border-radius: var(--np-radius);
+  box-shadow: var(--np-shadow-sm);
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.np-step-list {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.np-step-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  opacity: 0.6;
+  transition: var(--np-transition);
+}
+
+.np-step-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #f1f5f9;
+  color: var(--np-text-secondary);
+  border: 2px solid var(--np-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--np-font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  transition: var(--np-transition);
+}
+
+.np-step-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.np-step-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  color: var(--np-text-muted);
+}
+
+.np-step-title {
+  font-family: var(--np-font-heading);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--np-navy-deep);
+  line-height: 1.2;
+}
+
+/* Active Step */
+.np-step-item.active {
+  opacity: 1;
+}
+
+.np-step-item.active .np-step-circle {
+  background-color: var(--np-green-emerald);
+  border-color: var(--np-green-emerald);
+  color: #ffffff;
+  box-shadow: 0 0 0 4px var(--np-green-pale);
+}
+
+.np-step-item.active .np-step-title {
+  color: var(--np-green-emerald);
+}
+
+/* Completed Step */
+.np-step-item.completed {
+  opacity: 1;
+}
+
+.np-step-item.completed .np-step-circle {
+  background-color: var(--np-navy);
+  border-color: var(--np-navy);
+  color: #ffffff;
+}
+
+/* Connecting Divider */
+.np-step-divider {
+  flex-grow: 1;
+  height: 2px;
+  background-color: var(--np-border-light);
+  margin: 0 1rem;
+}
+
+/* 4. Step Card Container */
+.np-step-card {
+  background-color: var(--np-surface-white);
+  border: 1px solid var(--np-border-light);
+  border-radius: var(--np-radius);
+  box-shadow: var(--np-shadow-md);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  transition: opacity 0.25s ease-in-out;
+}
+
+.np-step-header {
+  margin-bottom: 1.5rem;
+}
+
+.np-step-heading {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--np-navy-deep);
+  margin-bottom: 0.35rem;
+}
+
+.np-step-desc {
+  font-size: 0.93rem;
+  color: var(--np-text-secondary);
+  margin-bottom: 0;
+}
+
+.np-subheading {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--np-navy-deep);
+}
+
+.np-field-hint {
+  font-size: 0.78rem;
+  color: var(--np-text-muted);
+  margin-top: 0.3rem;
+}
+
+.np-field-error {
+  font-size: 0.8rem;
+  color: var(--np-red);
+  font-weight: 500;
+  margin-top: 0.35rem;
+  display: none;
+}
+
+.np-field-error.visible {
+  display: block;
+}
+
+.np-input.is-invalid,
+.np-select.is-invalid {
+  border-color: var(--np-red) !important;
+  background-color: var(--np-red-bg);
+}
+
+/* Inline Global Errors */
+.np-inline-error {
+  background-color: var(--np-red-bg);
+  border: 1px solid var(--np-red-border);
+  color: #991b1b;
+  padding: 0.85rem 1.15rem;
+  border-radius: var(--np-radius-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Amber Winter Warning Banner */
+.np-alert-warning {
+  background-color: #fffbeb;
+  border: 1.5px solid #fcd34d;
+  color: #92400e;
+  padding: 1rem 1.25rem;
+  border-radius: var(--np-radius-sm);
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 6px rgba(217, 119, 6, 0.1);
+}
+
+.np-alert-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+/* Capacity Status Bar */
+.np-capacity-status-bar {
+  background-color: #f8fafc;
+  border: 1px solid var(--np-border-light);
+  border-radius: var(--np-radius-sm);
+  padding: 0.75rem 1rem;
+  font-size: 0.88rem;
+}
+
+.np-capacity-status-bar.capacity-exceeded {
+  background-color: var(--np-red-bg);
+  border-color: var(--np-red-border);
+  color: var(--np-red);
+}
+
+/* 5. Optional Extras Checkboxes */
+.np-extras-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.np-extra-checkbox-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  background-color: var(--np-bg-page);
+  border: 1.5px solid var(--np-border-light);
+  border-radius: var(--np-radius-sm);
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  transition: var(--np-transition);
+}
+
+.np-extra-checkbox-card:hover {
+  border-color: var(--np-border-subtle);
+  background-color: #ffffff;
+}
+
+.np-extra-checkbox-card:has(input:checked) {
+  border-color: var(--np-green-emerald);
+  background-color: #f0fdf4;
+}
+
+.np-checkbox {
+  width: 20px;
+  height: 20px;
+  margin-top: 0.2rem;
+  accent-color: var(--np-green-emerald);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.np-extra-info {
+  flex-grow: 1;
+}
+
+.np-extra-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--np-font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--np-navy-deep);
+  margin-bottom: 0.25rem;
+}
+
+.np-extra-tag {
+  background-color: #e2e8f0;
+  color: var(--np-text-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--np-radius-pill);
+}
+
+.np-extra-checkbox-card:has(input:checked) .np-extra-tag {
+  background-color: var(--np-green-border);
+  color: var(--np-green-dark);
+}
+
+.np-extra-desc {
+  font-size: 0.84rem;
+  color: var(--np-text-secondary);
+  margin-bottom: 0;
+  line-height: 1.45;
+}
+
+/* 6. Step 2: Dynamic Additional Guests */
+.np-guest-slots-badge {
+  background-color: #e2e8f0;
+  color: var(--np-navy-deep);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--np-radius-pill);
+  border: 1px solid var(--np-border-light);
+}
+
+.np-guest-slots-badge.slots-full {
+  background-color: var(--np-green-pale);
+  color: var(--np-green-forest);
+  border-color: var(--np-green-border);
+}
+
+.np-guest-slot-notice {
+  font-size: 0.84rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--np-radius-sm);
+  background-color: #f8fafc;
+  border: 1px solid var(--np-border-light);
+}
+
+.np-btn:disabled,
+.np-btn[disabled],
+.np-btn.disabled {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+  box-shadow: none !important;
+}
+
+.np-guests-dynamic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.np-guest-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: var(--np-bg-page);
+  border: 1px solid var(--np-border-light);
+  border-radius: var(--np-radius-sm);
+  padding: 0.65rem 0.85rem;
+}
+
+.np-guest-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--np-navy);
+  min-width: 130px;
+  flex-shrink: 0;
+}
+
+.np-guest-input {
+  flex-grow: 1;
+}
+
+.np-guest-remove-btn {
+  background: none;
+  border: none;
+  color: var(--np-text-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  transition: var(--np-transition);
+}
+
+.np-guest-remove-btn:hover {
+  color: var(--np-red);
+  background-color: var(--np-red-bg);
+}
+
+/* 7. Step 3: Review & Payment Options */
+.np-alert-prototype {
+  background-color: #eff6ff;
+  border: 1.5px solid #bfdbfe;
+  color: #1e40af;
+  padding: 0.9rem 1.2rem;
+  border-radius: var(--np-radius-sm);
+}
+
+.np-review-summary-card {
+  background-color: var(--np-bg-page);
+  border: 1px solid var(--np-border-light);
+  border-radius: var(--np-radius-sm);
+  padding: 1.4rem;
+}
+
+.np-review-card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--np-navy-deep);
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--np-border-light);
+  padding-bottom: 0.5rem;
+}
+
+.np-review-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.np-review-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--np-text-muted);
+  margin-bottom: 0.15rem;
+}
+
+.np-review-val {
+  font-size: 0.95rem;
+  color: var(--np-navy-deep);
+}
+
+/* Payment Preferences */
+.np-payment-options-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.np-payment-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  background-color: var(--np-bg-page);
+  border: 1.5px solid var(--np-border-light);
+  border-radius: var(--np-radius-sm);
+  padding: 1.1rem 1.25rem;
+  cursor: pointer;
+  transition: var(--np-transition);
+}
+
+.np-payment-card:hover {
+  border-color: var(--np-border-subtle);
+  background-color: #ffffff;
+}
+
+.np-payment-card:has(input:checked) {
+  border-color: var(--np-blue-mid);
+  background-color: #f0f7ff;
+  box-shadow: 0 0 0 2px var(--np-blue-pale);
+}
+
+.np-payment-card input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 0.25rem;
+  accent-color: var(--np-blue-mid);
+  cursor: pointer;
+}
+
+.np-payment-card-body {
+  flex-grow: 1;
+}
+
+.np-payment-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.np-payment-name {
+  font-family: var(--np-font-heading);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--np-navy-deep);
+}
+
+.np-payment-badge {
+  background-color: #dbeafe;
+  color: var(--np-blue-mid);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--np-radius-pill);
+}
+
+.np-payment-desc {
+  font-size: 0.85rem;
+  color: var(--np-text-secondary);
+  margin-bottom: 0;
+  line-height: 1.45;
+}
+
+/* 8. Confirmation Panel */
+.np-confirmation-card {
+  background-color: var(--np-surface-white);
+  border: 2px solid var(--np-green-emerald);
+  border-radius: var(--np-radius);
+  box-shadow: var(--np-shadow-lg);
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.np-confirm-check-badge {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: #ecfdf5;
+  color: var(--np-green-emerald);
+  font-size: 2rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--np-green-border);
+  margin-bottom: 1rem;
+}
+
+.np-confirm-title {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--np-navy-deep);
+  margin-bottom: 0.4rem;
+}
+
+.np-confirm-subtitle {
+  color: var(--np-text-secondary);
+  font-size: 0.95rem;
+  max-width: 580px;
+  margin: 0 auto 1.5rem;
+}
+
+.np-reference-banner {
+  background: linear-gradient(135deg, var(--np-navy-deep) 0%, var(--np-navy) 100%);
+  color: #ffffff;
+  border-radius: var(--np-radius-sm);
+  padding: 1.25rem;
+  text-align: center;
+  box-shadow: var(--np-shadow-md);
+}
+
+.np-reference-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #94a3b8;
+  font-weight: 700;
+}
+
+.np-reference-code {
+  font-family: var(--np-font-heading);
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #6ee7b7;
+}
+
+.np-reference-hint {
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  margin-top: 0.35rem;
+}
+
+.np-voucher-details {
+  background-color: var(--np-bg-page);
+  border: 1px dashed var(--np-border-subtle);
+  border-radius: var(--np-radius-sm);
+  padding: 1.25rem 1.5rem;
+}
+
+.np-voucher-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--np-border-light);
+  font-size: 0.92rem;
+}
+
+.np-voucher-row:last-child {
+  border-bottom: none;
+}
+
+.np-voucher-total-row {
+  font-size: 1.05rem;
+  font-weight: 700;
+  background-color: #f1f5f9;
+  padding: 0.75rem 0.5rem;
+  border-radius: 4px;
+}
+
+.np-voucher-label {
+  color: var(--np-text-secondary);
+  font-weight: 500;
+}
+
+.np-voucher-val {
+  color: var(--np-navy-deep);
+  font-weight: 600;
+  text-align: right;
+}
+
+/* 9. "Find My Reservation" Section */
+.np-find-reservation-card {
+  background-color: var(--np-surface-white);
+  border: 1px solid var(--np-border-light);
+  border-radius: var(--np-radius);
+  box-shadow: var(--np-shadow-sm);
+  padding: 1.75rem;
+}
+
+.np-lookup-result {
+  background-color: var(--np-bg-page);
+  border: 1.5px solid var(--np-border-light);
+  border-radius: var(--np-radius-sm);
+  padding: 1.25rem;
+}
+
+.np-lookup-result.is-cancelled {
+  border-color: #fca5a5;
+  background-color: #fef2f2;
+}
+
+/* 10. Sticky Summary Sidebar (Right Column) */
+.np-sticky-res-sidebar {
+  position: sticky;
+  top: 85px;
+  background-color: var(--np-surface-white);
+  border: 1px solid var(--np-border-light);
+  border-radius: var(--np-radius);
+  box-shadow: var(--np-shadow-md);
+  padding: 1.5rem;
+}
+
+.np-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--np-border-light);
+}
+
+.np-sidebar-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--np-navy-deep);
+  margin-bottom: 0;
+}
+
+.np-sidebar-badge {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--np-radius-pill);
+}
+
+.np-sidebar-property-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.np-sidebar-thumb {
+  width: 65px;
+  height: 65px;
+  border-radius: var(--np-radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.np-sidebar-prop-info {
+  flex-grow: 1;
+}
+
+.np-sidebar-hotel-name {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--np-navy-deep);
+  margin-bottom: 0.15rem;
+  line-height: 1.3;
+}
+
+.np-sidebar-hotel-loc {
+  font-size: 0.82rem;
+  color: var(--np-text-muted);
+}
+
+.np-sidebar-room-box {
+  background-color: var(--np-bg-page);
+  border: 1px solid var(--np-border-light);
+  border-radius: var(--np-radius-sm);
+  padding: 0.75rem 0.95rem;
+  margin-bottom: 0.85rem;
+}
+
+.np-sidebar-room-tier-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--np-text-muted);
+}
+
+.np-sidebar-room-name {
+  font-family: var(--np-font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--np-green-forest);
+}
+
+.np-sidebar-room-meta {
+  font-size: 0.8rem;
+  color: var(--np-text-secondary);
+}
+
+.np-sidebar-specs-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  background-color: #f1f5f9;
+  border-radius: var(--np-radius-sm);
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.np-sidebar-spec {
+  display: flex;
+  flex-direction: column;
+}
+
+.np-sidebar-spec-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: var(--np-text-muted);
+  font-weight: 600;
+}
+
+.np-sidebar-spec strong {
+  font-size: 0.85rem;
+  color: var(--np-navy-deep);
+}
+
+.np-price-summary-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--np-text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.np-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  color: var(--np-text-secondary);
+  margin-bottom: 0.45rem;
+}
+
+.np-price-row.surcharge {
+  color: #b45309;
+}
+
+.np-price-row.discount {
+  color: var(--np-green-emerald);
+}
+
+.np-price-divider {
+  border: 0;
+  border-top: 1px solid var(--np-border-light);
+  margin: 0.75rem 0;
+}
+
+.np-price-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.np-grand-total-label {
+  font-family: var(--np-font-heading);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--np-navy-deep);
+}
+
+.np-grand-total-val {
+  font-family: var(--np-font-heading);
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.np-sidebar-help-card {
+  background-color: #f8fafc;
+  border: 1px solid var(--np-border-light);
+  border-radius: var(--np-radius-sm);
+  padding: 0.75rem 0.9rem;
+}
+
+/* 11. Print Stylesheet */
+@media print {
+  /* Hide page chrome */
+  header,
+  footer,
+  .np-res-hero,
+  .np-step-progress,
+  #step1Panel,
+  #step2Panel,
+  #step3Panel,
+  .np-find-reservation-card,
+  aside,
+  .np-confirm-actions,
+  #btnCopyRef,
+  .modal,
+  .np-menu-btn {
+    display: none !important;
+  }
+
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    font-size: 12pt;
+  }
+
+  .np-res-main-section {
+    margin-top: 0 !important;
+    padding: 0 !important;
+  }
+
+  .col-lg-8 {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+  }
+
+  #confirmationPanel {
+    display: block !important;
+    border: 2px solid #000000 !important;
+    box-shadow: none !important;
+    padding: 1.5rem !important;
+  }
+
+  .np-reference-banner {
+    background: #f1f5f9 !important;
+    color: #000000 !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+
+  .np-reference-code {
+    color: #064e3b !important;
+  }
+
+  .np-voucher-details {
+    border: 1px solid #000000 !important;
+  }
+}
+
+/* 12. Responsive Breakpoints */
+@media (max-width: 991px) {
+  .np-res-main-section {
+    margin-top: -1.75rem;
+  }
+
+  .np-sticky-res-sidebar {
+    position: static;
+    margin-top: 1.5rem;
+  }
+
+  .np-step-title {
+    display: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .np-res-hero {
+    padding: 1.75rem 0 4.25rem;
+  }
+
+  .np-res-hero-title {
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    margin-bottom: 0.4rem;
+  }
+
+  .np-prototype-badge {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .np-find-reservation-card .row.g-2 > [class*="col-"] {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .np-step-progress {
+    padding: 0.75rem 0.85rem;
+  }
+
+  .np-step-circle {
+    width: 30px;
+    height: 30px;
+    font-size: 0.82rem;
+  }
+
+  .np-step-label {
+    display: none; /* Keep clean 1 - 2 - 3 circle stepper on phones */
+  }
+
+  .np-step-divider {
+    margin: 0 0.5rem;
+  }
+
+  .np-step-card {
+    padding: 1.15rem 1rem;
+    border-radius: var(--np-radius-sm);
+  }
+
+  .np-step-heading {
+    font-size: 1.25rem;
+  }
+
+  .np-guest-row {
+    flex-wrap: wrap;
+    gap: 0.35rem 0.5rem;
+  }
+
+  .np-guest-label {
+    flex: 1 1 auto;
+    font-size: 0.82rem;
+    min-width: 0;
+  }
+
+  .np-guest-remove-btn {
+    margin-left: auto;
+  }
+
+  .np-guest-input {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .np-reference-code {
+    font-size: clamp(1.15rem, 5vw, 1.5rem);
+    letter-spacing: 0.08em;
+  }
+
+  .np-voucher-row {
+    font-size: 0.85rem;
+  }
+
+  .np-payment-card {
+    padding: 0.85rem 1rem;
+  }
+
+  .np-confirm-actions {
+    flex-direction: column;
+  }
+
+  .np-confirm-actions .np-btn {
+    width: 100%;
+  }
+
+  .np-step-actions {
+    flex-direction: column-reverse;
+    gap: 0.75rem;
+  }
+
+  .np-step-actions .np-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 375px) {
+  .np-res-breadcrumb {
+    font-size: 0.78rem;
+  }
+
+  .np-reference-banner {
+    padding: 1rem 0.75rem;
+  }
+}
