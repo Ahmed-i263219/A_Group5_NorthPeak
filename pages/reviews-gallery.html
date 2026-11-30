@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Traveler Reviews &amp; Gallery | North Peak</title>
+  <meta
+    name="description"
+    content="Explore real traveler reviews, star ratings, and scenic destination photography from North Peak mountain adventures."
+  />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/reviews-gallery.css" />
+</head>
+<body>
+  <!-- Shared Navigation Header -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="../index.html" class="brand" aria-label="North Peak Home">
+        <span class="brand-mark" aria-hidden="true">NP</span>
+        <span>North Peak</span>
+      </a>
+
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        &#9776;
+      </button>
+
+      <nav aria-label="Primary Navigation">
+        <ul id="nav-links" class="nav-links">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li>
+            <a href="reviews-gallery.html" class="nav-link active" aria-current="page">
+              Reviews &amp; Gallery
+            </a>
+          </li>
+          <li><a href="faqs.html" class="nav-link">FAQs</a></li>
+          <li><a href="about-contact.html" class="nav-link">About &amp; Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner & Live Rating Stats -->
+    <section class="page-hero">
+      <div class="container hero-layout">
+        <div>
+          <span class="hero-badge">Verified Explorer Stories</span>
+          <h1>Traveler Reviews &amp; Photo Gallery</h1>
+          <p>
+            Discover breathtaking mountain views captured by our travelers and read honest feedback
+            from recent North Peak expeditions.
+          </p>
+          <div class="hero-actions">
+            <a href="#gallery" class="btn btn-primary">Explore Gallery</a>
+            <a href="#write-review" class="btn btn-outline">Write a Review</a>
+          </div>
+        </div>
+
+        <aside class="stats-card" aria-label="Traveler rating summary">
+          <div class="stat-item stat-item-wide">
+            <span id="avg-rating" class="stat-value">4.7 / 5</span>
+            <div id="avg-stars" class="stat-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <span class="stat-label">Average Traveler Rating</span>
+          </div>
+          <div class="stat-item">
+            <span id="total-reviews" class="stat-value">6</span>
+            <span class="stat-label">Traveler Reviews</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">8</span>
+            <span class="stat-label">Featured Spots</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Destination Photo Gallery -->
+    <section id="gallery" class="gallery-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Destination Photo Gallery</h2>
+          <p>
+            Filter photos by landscape category or click any image to inspect a larger view.
+          </p>
+        </div>
+
+        <div class="controls-bar">
+          <div class="filter-group" role="group" aria-label="Filter gallery by category">
+            <button type="button" class="filter-btn gallery-filter-btn active" data-category="all">
+              All
+            </button>
+            <button type="button" class="filter-btn gallery-filter-btn" data-category="mountains">
+              Mountains
+            </button>
+            <button type="button" class="filter-btn gallery-filter-btn" data-category="lakes">
+              Lakes
+            </button>
+            <button type="button" class="filter-btn gallery-filter-btn" data-category="valleys">
+              Valleys
+            </button>
+            <button type="button" class="filter-btn gallery-filter-btn" data-category="camping">
+              Camping
+            </button>
+          </div>
+          <p id="gallery-count" class="results-count" aria-live="polite">Showing 8 of 8 photos</p>
+        </div>
+
+        <div id="gallery-grid" class="gallery-grid">
+          <figure
+            class="gallery-card"
+            tabindex="0"
+            data-category="mountains"
+            data-category-label="Mountains"
+            data-title="Hunza Alpine Ridge"
+            data-location="Northern Highlands"
+            data-description="First morning light hitting snow-dusted alpine peaks along the ridge trail."
+          >
+            <div class="gallery-thumb-wrap">
+              <img src="../images/gallery/alpine-summit.svg" alt="Sunrise over snow-capped alpine mountain peaks" />
+              <span class="gallery-tag">Mountains</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <h3>Hunza Alpine Ridge</h3>
+              <p>Northern Highlands</p>
+            </figcaption>
+          </figure>
+
+          <figure
+            class="gallery-card"
+            tabindex="0"
+            data-category="lakes"
+            data-category-label="Lakes"
+            data-title="Emerald Basin Lake"
+            data-location="Skardu Sector"
+            data-description="Calm turquoise glacier-fed water with a quiet wooden dock for morning trekkers."
+          >
+            <div class="gallery-thumb-wrap">
+              <img src="../images/gallery/emerald-lake.svg" alt="Emerald mountain lake with wooden dock" />
+              <span class="gallery-tag">Lakes</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <h3>Emerald Basin Lake</h3>
+              <p>Skardu Sector</p>
+            </figcaption>
+          </figure>
+
+          <figure
+            class="gallery-card"
+            tabindex="0"
+            data-category="valleys"
+            data-category-label="Valleys"
+            data-title="Pinewood Valley Trail"
+            data-location="Swat Corridor"
+            data-description="A winding glacial stream flowing through evergreen pine forests and green hills."
+          >
+            <div class="gallery-thumb-wrap">
+              <img src="../images/gallery/pine-valley.svg" alt="Green pine valley with winding blue river" />
+              <span class="gallery-tag">Valleys</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <h3>Pinewood Valley Trail</h3>
+              <p>Swat Corridor</p>
+            </figcaption>
+          </figure>
+
+          <figure
+            class="gallery-card"
+            tabindex="0"
+            data-category="camping"
+            data-category-label="Camping"
+            data-title="Starlight Base Camp"
+            data-location="High Meadow Camp"
+            data-description="Warm campfire and glowing alpine tents beneath a crystal-clear starry sky."
+          >
+            <div class="gallery-thumb-wrap">
+              <img src="../images/gallery/starlight-camp.svg" alt="Orange camping tent and campfire under starry night sky" />
+              <span class="gallery-tag">Camping</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <h3>Starlight Base Camp</h3>
+              <p>High Meadow Camp</p>
+            </figcaption>
+          </figure>
+
+          <figure
+            class="gallery-card"
+            tabindex="0"
+            data-category="mountains"
+            data-category-label="Mountains"
+            data-title="Glacier Pass Overlook"
+            data-location="Karakoram Edge"
+            data-description="High-altitude icy ridgelines overlooking drifting valley clouds."
+          >
+            <div class="gallery-thumb-wrap">
+              <img src="../images/gallery/glacier-ridge.svg" alt="Blue glacier ridge and snow-covered mountain pass" />
+              <span class="gallery-tag">Mountains</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <h3>Glacier Pass Overlook</h3>
+              <p>Karakoram Edge</p>
+            </figcaption>
+          </figure>
+
+          <figure
+            class="gallery-card"
+            tabindex="0"
+            data-category="lakes"
+            data-category-label="Lakes"
+            data-title="Mirror Fjord Sunset"
+            data-location="Upper Lake Pass"
+            data-description="Golden-hour reflections shimmering across deep blue mountain waters."
+          >
+            <div class="gallery-thumb-wrap">
+              <img src="../images/gallery/mirror-fjord.svg" alt="Golden sunset reflecting over dark mountain lake" />
+              <span class="gallery-tag">Lakes</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <h3>Mirror Fjord Sunset</h3>
+              <p>Upper Lake Pass</p>
+            </figcaption>
+          </figure>
+
+          <figure
+            class="gallery-card"
+            tabindex="0"
+            data-category="valleys"
+            data-category-label="Valleys"
+            data-title="Golden Gorge Route"
+            data-location="Autumn Ridge"
+            data-description="Amber autumn foliage framing a bright blue river cut through the canyon."
+          >
+            <div class="gallery-thumb-wrap">
+              <img src="../images/gallery/golden-gorge.svg" alt="Autumn colored valley gorge and blue river" />
+              <span class="gallery-tag">Valleys</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <h3>Golden Gorge Route</h3>
+              <p>Autumn Ridge</p>
+            </figcaption>
+          </figure>
+
+          <figure
+            class="gallery-card"
+            tabindex="0"
+            data-category="camping"
+            data-category-label="Camping"
+            data-title="Alpine Meadow Camp"
+            data-location="Timberline Plateau"
+            data-description="Fresh morning air beside pine groves and wide open alpine meadows."
+          >
+            <div class="gallery-thumb-wrap">
+              <img src="../images/gallery/meadow-camp.svg" alt="Blue camping tent in green alpine meadow" />
+              <span class="gallery-tag">Camping</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <h3>Alpine Meadow Camp</h3>
+              <p>Timberline Plateau</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Traveler Reviews -->
+    <section id="reviews" class="reviews-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>What Our Travelers Say</h2>
+          <p>Read verified feedback from adventurers who traveled with North Peak.</p>
+        </div>
+
+        <div class="controls-bar">
+          <div class="filter-group" role="group" aria-label="Filter reviews by rating">
+            <button type="button" class="filter-btn rating-filter-btn active" data-rating="all">
+              All Ratings
+            </button>
+            <button type="button" class="filter-btn rating-filter-btn" data-rating="5">
+              5 Stars Only
+            </button>
+            <button type="button" class="filter-btn rating-filter-btn" data-rating="4plus">
+              4+ Stars
+            </button>
+          </div>
+
+          <div class="sort-wrap">
+            <label for="review-sort">Sort by:</label>
+            <select id="review-sort" class="sort-select">
+              <option value="newest">Newest First</option>
+              <option value="highest">Highest Rated</option>
+            </select>
+            <span id="reviews-count" class="results-count" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div id="reviews-grid" class="reviews-grid"></div>
+        <p id="reviews-empty" class="empty-state" hidden>
+          No reviews match this filter yet. Try switching the rating filter above.
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive Review Form -->
+    <section id="write-review" class="review-form-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Share Your North Peak Experience</h2>
+          <p>
+            Recently returned from a trip? Leave a rating and tell future travelers about your journey.
+          </p>
+        </div>
+
+        <div class="form-card">
+          <form id="review-form" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="reviewer-name">Your Name</label>
+                <input
+                  type="text"
+                  id="reviewer-name"
+                  name="reviewerName"
+                  placeholder="e.g., Zainab Ali"
+                  required
+                />
+                <span id="name-error" class="error-message" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="review-destination">Destination Visited</label>
+                <input
+                  type="text"
+                  id="review-destination"
+                  name="destination"
+                  placeholder="e.g., Hunza Alpine Ridge"
+                  required
+                />
+                <span id="destination-error" class="error-message" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="review-category">Trip Category</label>
+                <select id="review-category" name="category">
+                  <option value="Mountains">Mountains</option>
+                  <option value="Lakes">Lakes</option>
+                  <option value="Valleys">Valleys</option>
+                  <option value="Camping">Camping</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <span class="rating-label" id="rating-group-label">Your Rating</span>
+                <div class="star-picker" role="group" aria-labelledby="rating-group-label">
+                  <button type="button" class="star-pick-btn" data-value="1" aria-label="Rate 1 star" aria-pressed="false">&#9733;</button>
+                  <button type="button" class="star-pick-btn" data-value="2" aria-label="Rate 2 stars" aria-pressed="false">&#9733;</button>
+                  <button type="button" class="star-pick-btn" data-value="3" aria-label="Rate 3 stars" aria-pressed="false">&#9733;</button>
+                  <button type="button" class="star-pick-btn" data-value="4" aria-label="Rate 4 stars" aria-pressed="false">&#9733;</button>
+                  <button type="button" class="star-pick-btn" data-value="5" aria-label="Rate 5 stars" aria-pressed="false">&#9733;</button>
+                  <span id="rating-hint" class="rating-hint">Select a rating</span>
+                </div>
+                <input type="hidden" id="review-rating-value" name="rating" value="" />
+                <span id="rating-error" class="error-message" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group form-group-full">
+                <label for="review-comment">Your Review</label>
+                <textarea
+                  id="review-comment"
+                  name="comment"
+                  rows="4"
+                  placeholder="What did you enjoy most about the scenery, trail, or guides?"
+                  required
+                ></textarea>
+                <span id="comment-error" class="error-message" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Submit Review</button>
+            </div>
+
+            <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal for Enlarged Gallery Photos -->
+  <div
+    id="lightbox"
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+    hidden
+  >
+    <div class="lightbox-dialog">
+      <div class="lightbox-media">
+        <img id="lightbox-img" src="" alt="" />
+        <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close gallery preview">
+          &times;
+        </button>
+        <button type="button" id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Previous photo">
+          &#10094;
+        </button>
+        <button type="button" id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Next photo">
+          &#10095;
+        </button>
+      </div>
+      <div class="lightbox-body">
+        <p id="lightbox-meta" class="lightbox-meta"></p>
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>North Peak</h3>
+          <p>
+            Curated mountain adventures, alpine lake escapes, and guided valley trails designed for
+            curious explorers.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="reviews-gallery.html">Reviews &amp; Gallery</a></li>
+            <li><a href="faqs.html">FAQs</a></li>
+            <li><a href="about-contact.html">About &amp; Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Page Sections</h4>
+          <ul class="footer-links">
+            <li><a href="#gallery">Photo Gallery</a></li>
+            <li><a href="#reviews">Traveler Reviews</a></li>
+            <li><a href="#write-review">Write a Review</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="current-year">2026</span> North Peak Travel. All rights reserved.</span>
+        <span>Student Web Engineering Project</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/reviews-gallery.js"></script>
+</body>
+</html>

@@ -3,14 +3,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tour Details — NorthPeak Tours</title>
-  <link rel="stylesheet" href="tour.css" />
+  <link rel="stylesheet" href="../css/tour.css" />
 </head>
 <body>
   <!-- Header & Navigation -->
   <header class="site-header">
     <div class="container nav-wrapper">
-      <a href="homepage.html" class="brand-logo">
-        <img src="../images/mountain-logo.jpeg" alt="NorthPeak mountain logo" width="44" height="44" />
+      <a href="../index.html" class="brand-logo">
         <span>NorthPeak <span class="brand-accent">Tours</span></span>
       </a>
       <button type="button" id="nav-toggle-btn" class="nav-toggle-btn" aria-expanded="false" aria-controls="nav-menu">
@@ -18,10 +17,14 @@
       </button>
 
       <nav id="nav-menu" class="nav-menu" aria-label="Main Navigation">
-        <a href="homepage.html" class="nav-link">Home</a>
-        <a href="destinations.html" class="nav-link">Featured Destinations</a>
-        <a href="tour-details.html" class="nav-link active">Tour Details</a>
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="destination.html" class="nav-link">Featured Destinations</a>
+        <a href="tour.html" class="nav-link active">Tour Details</a>
+        <a href="stays.html" class="nav-link">Stays</a>
+        <a href="transport.html" class="nav-link">Transport</a>
         <button type="button" id="open-saved-modal" class="nav-saved-btn">
+          &#9829; Saved <span id="saved-count-badge" class="saved-count-badge">0</span>
+        </button>
         <a href="#booking-form" class="nav-cta">Reserve Seat &rarr;</a>
       </nav>
     </div>
@@ -37,14 +40,17 @@
           <a href="destinations.html">Featured Destinations</a>
           <span>/</span>
           <span>Tour Details</span>
-        </div>
+          </div>
         <h1 id="tour-page-title">7-Day Hunza, Attabad &amp; Khunjerab Expedition</h1>
         <p id="tour-page-desc">
           Complete guided mountain tour from Islamabad covering Karimabad, Baltit Fort, Attabad
-          Lake, Hussaini Bridge, and Khunjerab Pass with verified accommodations.
-        </p>
+               Lake, Hussaini Bridge, and Khunjerab Pass with verified accommodations.
+         </p>
       </div>
     </section>
+    <div class="container" style="padding:20px 0;">
+      <img src="khunjerab-pass.png" alt="Khunjerab Pass expedition" style="width:100%;max-height:420px;object-fit:cover;border-radius:8px;" />
+    </div>
 
     <!-- Key Highlights Strip -->
     <section class="tour-highlights-strip" aria-label="Tour Specifications">
@@ -302,6 +308,6 @@
     </div>
   </footer>
 
-  <script src="tour.js"></script>
+  <script src="../js/tour.js"></script>
 </body>
 </html>
