@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Pine Valley with winding river">
+  <defs>
+    <linearGradient id="sky5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#fef3c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#sky5)"/>
+  <polygon points="0,330 220,160 440,330" fill="#475569"/>
+  <polygon points="340,330 590,145 800,310 800,330" fill="#334155"/>
+  <path d="M0,290 Q240,260 420,340 T800,300 L800,520 L0,520 Z" fill="#2d6a4f"/>
+  <path d="M0,340 Q260,360 520,320 T800,370 L800,520 L0,520 Z" fill="#1b4332"/>
+  <path d="M380,325 C430,365 310,415 390,520 L480,520 C410,425 510,365 420,325 Z" fill="#38bdf8"/>
+  <polygon points="90,410 115,340 140,410" fill="#081c15"/>
+  <polygon points="145,425 170,350 195,425" fill="#081c15"/>
+  <polygon points="620,415 645,335 670,415" fill="#081c15"/>
+  <polygon points="675,435 705,355 735,435" fill="#081c15"/>
+</svg>

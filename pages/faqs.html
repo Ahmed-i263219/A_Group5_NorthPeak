@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQs | North Peak</title>
+  <meta
+    name="description"
+    content="Find answers to frequently asked questions about North Peak bookings, packing lists, mountain safety, guides, and cancellations."
+  />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/faqs.css" />
+</head>
+<body>
+  <!-- Shared Navigation Header -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="../index.html" class="brand" aria-label="North Peak Home">
+        <span class="brand-mark" aria-hidden="true">NP</span>
+        <span>North Peak</span>
+      </a>
+
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        &#9776;
+      </button>
+
+      <nav aria-label="Primary Navigation">
+        <ul id="nav-links" class="nav-links">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="reviews-gallery.html" class="nav-link">Reviews &amp; Gallery</a></li>
+          <li>
+            <a href="faqs.html" class="nav-link active" aria-current="page">FAQs</a>
+          </li>
+          <li><a href="about-contact.html" class="nav-link">About &amp; Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner & Live Search -->
+    <section class="faq-hero">
+      <div class="container faq-hero-inner">
+        <span class="hero-badge">Traveler Support &amp; Trip Prep</span>
+        <h1>Frequently Asked Questions</h1>
+        <p>
+          Everything you need to know before your North Peak adventure—from booking steps and
+          packing gear to trail safety and cancellation policies.
+        </p>
+
+        <div class="faq-search-wrap">
+          <label for="faq-search-input" class="sr-only">Search frequently asked questions</label>
+          <input
+            type="search"
+            id="faq-search-input"
+            class="faq-search-input"
+            placeholder="Search by keyword (e.g., deposit, boots, altitude, refund)..."
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            id="faq-search-clear"
+            class="faq-search-clear"
+            aria-label="Clear search"
+            hidden
+          >
+            Clear
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Filters & FAQ Accordion -->
+    <section id="faq-list-section" class="faq-section">
+      <div class="container">
+        <div class="faq-controls">
+          <div class="filter-group" role="group" aria-label="Filter FAQs by category">
+            <button type="button" class="filter-btn faq-filter-btn active" data-category="all">
+              All
+            </button>
+            <button type="button" class="filter-btn faq-filter-btn" data-category="booking">
+              Booking &amp; Payments
+            </button>
+            <button type="button" class="filter-btn faq-filter-btn" data-category="packing">
+              Packing &amp; Gear
+            </button>
+            <button type="button" class="filter-btn faq-filter-btn" data-category="safety">
+              Safety &amp; Guides
+            </button>
+            <button type="button" class="filter-btn faq-filter-btn" data-category="cancellations">
+              Cancellations
+            </button>
+          </div>
+
+          <div class="faq-actions">
+            <button type="button" id="expand-all-btn" class="action-btn">Expand All</button>
+            <button type="button" id="collapse-all-btn" class="action-btn">Collapse All</button>
+            <span id="faq-count" class="results-count" aria-live="polite">
+              Showing 10 of 10 questions
+            </span>
+          </div>
+        </div>
+
+        <div id="faq-list" class="faq-list">
+          <!-- Booking & Payments -->
+          <article class="faq-item" data-category="booking">
+            <h2 class="faq-heading">
+              <button
+                type="button"
+                class="faq-question"
+                aria-expanded="false"
+                aria-controls="faq-answer-1"
+              >
+                <span class="faq-question-main">
+                  <span class="faq-cat-badge">Booking &amp; Payments</span>
+                  <span>How far in advance should I book a North Peak expedition?</span>
+                </span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h2>
+            <div id="faq-answer-1" class="faq-answer" hidden>
+              <p>
+                We recommend reserving your spot at least 3 to 6 weeks ahead for peak summer and
+                autumn departures (June–October). Group sizes are capped at 12 travelers to protect
+                local trails and keep each trek personal.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item" data-category="booking">
+            <h2 class="faq-heading">
+              <button
+                type="button"
+                class="faq-question"
+                aria-expanded="false"
+                aria-controls="faq-answer-2"
+              >
+                <span class="faq-question-main">
+                  <span class="faq-cat-badge">Booking &amp; Payments</span>
+                  <span>What deposit is required and which payment methods are accepted?</span>
+                </span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h2>
+            <div id="faq-answer-2" class="faq-answer" hidden>
+              <p>
+                A 25% booking deposit locks in your seat and permits, with the remaining balance due
+                14 days before departure. We accept major debit/credit cards and verified bank
+                transfers without extra booking fees.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item" data-category="booking">
+            <h2 class="faq-heading">
+              <button
+                type="button"
+                class="faq-question"
+                aria-expanded="false"
+                aria-controls="faq-answer-3"
+              >
+                <span class="faq-question-main">
+                  <span class="faq-cat-badge">Booking &amp; Payments</span>
+                  <span>Are meals, permits, and campsite fees included in the trip price?</span>
+                </span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h2>
+            <div id="faq-answer-3" class="faq-answer" hidden>
+              <p>
+                Yes. All listed tour packages include trail permits, park entry fees, certified
+                mountain guides, campsite accommodations, and freshly prepared camp breakfasts and
+                dinners unless noted otherwise on the itinerary.
+              </p>
+            </div>
+          </article>
+
+          <!-- Packing & Gear -->
+          <article class="faq-item" data-category="packing">
+            <h2 class="faq-heading">
+              <button
+                type="button"
+                class="faq-question"
+                aria-expanded="false"
+                aria-controls="faq-answer-4"
+              >
+                <span class="faq-question-main">
+                  <span class="faq-cat-badge">Packing &amp; Gear</span>
+                  <span>What essential clothing and footwear should I pack?</span>
+                </span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h2>
+            <div id="faq-answer-4" class="faq-answer" hidden>
+              <p>
+                Pack moisture-wicking base layers, a warm fleece or down jacket, a waterproof wind
+                shell, broken-in ankle-support hiking boots, wool socks, and sun protection
+                (sunglasses, hat, and SPF 50+ sunscreen). Temperatures drop quickly after sunset.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item" data-category="packing">
+            <h2 class="faq-heading">
+              <button
+                type="button"
+                class="faq-question"
+                aria-expanded="false"
+                aria-controls="faq-answer-5"
+              >
+                <span class="faq-question-main">
+                  <span class="faq-cat-badge">Packing &amp; Gear</span>
+                  <span>Do I need to bring my own tent and sleeping bag?</span>
+                </span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h2>
+            <div id="faq-answer-5" class="faq-answer" hidden>
+              <p>
+                No—North Peak provides weather-tested four-season tents and insulated sleeping pads
+                on every camping trip. Cold-weather sleeping bags and trekking poles can be reserved
+                as optional add-ons during registration.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item" data-category="packing">
+            <h2 class="faq-heading">
+              <button
+                type="button"
+                class="faq-question"
+                aria-expanded="false"
+                aria-controls="faq-answer-6"
+              >
+                <span class="faq-question-main">
+                  <span class="faq-cat-badge">Packing &amp; Gear</span>
+                  <span>Is there a backpack weight limit on guided treks?</span>
+                </span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h2>
+            <div id="faq-answer-6" class="faq-answer" hidden>
+              <p>
+                For multi-day treks with porter or vehicle support, main duffel bags are limited to
+                12 kg (26 lbs) per person. You will only carry a light 20–30L daypack with water,
+                snacks, camera gear, and an extra layer while hiking.
+              </p>
+            </div>
+          </article>
+
+          <!-- Safety & Guides -->
+          <article class="faq-item" data-category="safety">
+            <h2 class="faq-heading">
+              <button
+                type="button"
+                class="faq-question"
+                aria-expanded="false"
+                aria-controls="faq-answer-7"
+              >
+                <span class="faq-question-main">
+                  <span class="faq-cat-badge">Safety &amp; Guides</span>
+                  <span>What fitness level is required for North Peak tours?</span>
+                </span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h2>
+            <div id="faq-answer-7" class="faq-answer" hidden>
+              <p>
+                Each route is rated from Beginner (3–5 km gentle valley walks) to Challenging
+                (high-altitude ridge passes). Beginners are welcome on Valley and Lake trips, and
+                we send a simple 4-week walking prep guide after booking.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item" data-category="safety">
+            <h2 class="faq-heading">
+              <button
+                type="button"
+                class="faq-question"
+                aria-expanded="false"
+                aria-controls="faq-answer-8"
+              >
+                <span class="faq-question-main">
+                  <span class="faq-cat-badge">Safety &amp; Guides</span>
+                  <span>How do your guides handle altitude, weather, and emergencies?</span>
+                </span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h2>
+            <div id="faq-answer-8" class="faq-answer" hidden>
+              <p>
+                All lead guides hold wilderness first-aid certification, carry satellite
+                communication devices, and monitor daily mountain forecasts and oxygen saturation at
+                higher camps. Routes include built-in acclimatization rest stops.
+              </p>
+            </div>
+          </article>
+
+          <!-- Cancellations -->
+          <article class="faq-item" data-category="cancellations">
+            <h2 class="faq-heading">
+              <button
+                type="button"
+                class="faq-question"
+                aria-expanded="false"
+                aria-controls="faq-answer-9"
+              >
+                <span class="faq-question-main">
+                  <span class="faq-cat-badge">Cancellations</span>
+                  <span>What is your refund policy if my travel plans change?</span>
+                </span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h2>
+            <div id="faq-answer-9" class="faq-answer" hidden>
+              <p>
+                Cancellations made 21 or more days before departure receive a 100% refund or free
+                date transfer. Cancellations between 10 and 20 days prior receive a 50% refund or
+                full trip credit valid for 12 months.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item" data-category="cancellations">
+            <h2 class="faq-heading">
+              <button
+                type="button"
+                class="faq-question"
+                aria-expanded="false"
+                aria-controls="faq-answer-10"
+              >
+                <span class="faq-question-main">
+                  <span class="faq-cat-badge">Cancellations</span>
+                  <span>What happens if severe weather forces a route delay or cancellation?</span>
+                </span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h2>
+            <div id="faq-answer-10" class="faq-answer" hidden>
+              <p>
+                Safety always comes first. If road closures or severe weather prevent a departure,
+                our team offers an alternative safe valley route, free rescheduling to any upcoming
+                date, or a full refund of your trip payment.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div id="faq-empty" class="faq-empty" hidden>
+          <p>No matching questions found for your current search or category filter.</p>
+          <button type="button" id="faq-reset-btn" class="btn btn-primary">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support Callout -->
+    <section id="support-callout" class="support-section">
+      <div class="container">
+        <aside class="support-card" aria-label="Additional traveler support">
+          <div class="support-copy">
+            <span class="support-eyebrow">Need Personalized Advice?</span>
+            <h2>Still Have Questions About Your Trip?</h2>
+            <p>
+              Our trip coordinators respond within 24 hours with route recommendations, custom
+              packing tips, and group availability.
+            </p>
+          </div>
+          <div class="support-actions">
+            <a href="about-contact.html" class="btn btn-primary">Contact Our Team</a>
+            <a href="reviews-gallery.html" class="btn support-btn-secondary">
+              Read Traveler Reviews
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>North Peak</h3>
+          <p>
+            Curated mountain adventures, alpine lake escapes, and guided valley trails designed for
+            curious explorers.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="reviews-gallery.html">Reviews &amp; Gallery</a></li>
+            <li><a href="faqs.html">FAQs</a></li>
+            <li><a href="about-contact.html">About &amp; Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>FAQ Shortcuts</h4>
+          <ul class="footer-links">
+            <li><a href="#faq-search-input">Search Questions</a></li>
+            <li><a href="#faq-list-section">Browse Topics</a></li>
+            <li><a href="#support-callout">Contact Support</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="current-year">2026</span> North Peak Travel. All rights reserved.</span>
+        <span>Student Web Engineering Project</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/faqs.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Meadow Camp morning alpine view">
+  <defs>
+    <linearGradient id="sky8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#fef9c3"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#sky8)"/>
+  <polygon points="0,340 190,150 380,340" fill="#475569"/>
+  <polygon points="280,340 500,120 740,340" fill="#334155"/>
+  <polygon points="500,120 560,190 505,180 450,195" fill="#ffffff"/>
+  <path d="M0,330 Q260,305 520,335 T800,320 L800,520 L0,520 Z" fill="#15803d"/>
+  <path d="M0,395 Q300,370 600,405 T800,385 L800,520 L0,520 Z" fill="#166534"/>
+  <polygon points="105,365 130,280 155,365" fill="#064e3b"/>
+  <polygon points="145,375 175,270 205,375" fill="#064e3b"/>
+  <polygon points="470,420 555,320 640,420" fill="#0284c7"/>
+  <polygon points="555,320 592,420 518,420" fill="#bae6fd"/>
+</svg>
