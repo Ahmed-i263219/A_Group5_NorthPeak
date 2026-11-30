@@ -2573,7 +2573,7 @@ Lifestyle
 Appendix B: Learning Resources
 Go through the following resources before you start drawing your prototypes. They are ordered from the
 shortest to the longest.
-1. NN/g: Paper Prototyping 101 (short video)
+1. NN/g: Paper Prototyping 101 (short  video)
 ○ The basics of paper prototyping
 2. IxDF: Prototypes and Fidelity (article)
 ○ Horizontal prototypes (an entire website) vs. vertical prototypes (one feature, e.g. checkout)
