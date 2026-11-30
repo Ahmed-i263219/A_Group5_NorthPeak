@@ -322,7 +322,5 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Initial runs
   setupDefaultDates();
-  updateSavedBadge();
-  updateSavedModalContent();
   render();
 });

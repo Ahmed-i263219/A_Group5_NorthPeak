@@ -44,8 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const stayRoomSelect = document.getElementById("stayRoomSelect");
   const stayCheckin = document.getElementById("stayCheckin");
   const stayCheckout = document.getElementById("stayCheckout");
-  const stayAdults = document.getElementById("stayAdults");
-  const stayChildren = document.getElementById("stayChildren");
+  const stayGuests = document.getElementById("stayGuests");
   const totalGuestsDisplay = document.getElementById("totalGuestsDisplay");
   const roomCapacityDisplay = document.getElementById("roomCapacityDisplay");
   const capacityStatusBar = document.getElementById("capacityStatusBar");
@@ -156,9 +155,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const qRoomId = params.get("room");
   let qCheckin = params.get("checkin");
   let qCheckout = params.get("checkout");
-  let qAdults = parseInt(params.get("adults"), 10);
-  let qChildren = parseInt(params.get("children"), 10);
-  let qGuests = parseInt(params.get("guests"), 10);
+  let qGuests = parseInt(params.get("guests") || params.get("adults"), 10);
 
   // Fallback defaults
   let initialHotel = window.HOTELS.find((h) => h.id === qHotelId) || window.HOTELS[0];
@@ -187,17 +184,10 @@ document.addEventListener("DOMContentLoaded", () => {
     qCheckout = formatDateISO(dIn);
   }
 
-  if (isNaN(qAdults)) {
-    if (!isNaN(qGuests)) {
-      qAdults = Math.min(Math.max(qGuests, 1), 6);
-    } else {
-      qAdults = 2;
-    }
+  if (isNaN(qGuests) || qGuests < 1) {
+    qGuests = 2;
   }
-
-  if (isNaN(qChildren)) {
-    qChildren = 0;
-  }
+  qGuests = Math.min(Math.max(qGuests, 1), 6);
 
   // Active state
   const state = {
@@ -206,10 +196,9 @@ document.addEventListener("DOMContentLoaded", () => {
     room: initialRoom,
     checkin: qCheckin,
     checkout: qCheckout,
-    adults: qAdults,
-    children: qChildren,
+    guests: qGuests,
     get totalGuests() {
-      return this.adults + this.children;
+      return this.guests;
     },
     extras: {
       breakfast: false,
@@ -286,7 +275,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const roomCap = state.room ? state.room.capacity : 2;
     const totalG = state.totalGuests;
 
-    totalGuestsDisplay.textContent = `${totalG} Guest${totalG > 1 ? "s" : ""} (${state.adults} Adult${state.adults > 1 ? "s" : ""}, ${state.children} Child${state.children !== 1 ? "ren" : ""})`;
+    totalGuestsDisplay.textContent = `${totalG} Guest${totalG > 1 ? "s" : ""}`;
     roomCapacityDisplay.textContent = `Up to ${roomCap} Guest${roomCap > 1 ? "s" : ""}`;
 
     if (totalG > roomCap) {
@@ -563,18 +552,9 @@ document.addEventListener("DOMContentLoaded", () => {
     step1ValidationAlert.classList.add("d-none");
   });
 
-  // Adults changed
-  stayAdults.addEventListener("change", (e) => {
-    state.adults = parseInt(e.target.value, 10) || 1;
-    checkCapacityStatus();
-    syncAdditionalGuestsList();
-    updateSidebarPricing();
-    step1ValidationAlert.classList.add("d-none");
-  });
-
-  // Children changed
-  stayChildren.addEventListener("change", (e) => {
-    state.children = parseInt(e.target.value, 10) || 0;
+  // Guests changed
+  stayGuests.addEventListener("change", (e) => {
+    state.guests = parseInt(e.target.value, 10) || 1;
     checkCapacityStatus();
     syncAdditionalGuestsList();
     updateSidebarPricing();
@@ -822,7 +802,7 @@ document.addEventListener("DOMContentLoaded", () => {
     reviewRoomBed.textContent = `${state.room.bedType} (Max ${state.room.capacity} Guests)`;
     reviewDates.textContent = `${state.checkin} to ${state.checkout}`;
     reviewNights.textContent = `${nights} Night${nights > 1 ? "s" : ""}`;
-    reviewGuests.textContent = `${state.totalGuests} Guests (${state.adults} Adults, ${state.children} Children)`;
+    reviewGuests.textContent = `${state.totalGuests} Guest${state.totalGuests !== 1 ? "s" : ""}`;
 
     reviewLeadName.textContent = state.leadGuest.name;
     reviewLeadContact.textContent = `${state.leadGuest.email} • ${state.leadGuest.phone}`;
@@ -911,8 +891,9 @@ document.addEventListener("DOMContentLoaded", () => {
       checkin: state.checkin,
       checkout: state.checkout,
       nights: nights,
-      adults: state.adults,
-      children: state.children,
+      guests: state.guests,
+      adults: state.guests,
+      children: 0,
       totalGuests: state.totalGuests,
       leadGuest: { ...state.leadGuest },
       additionalGuests: [...state.additionalGuests],
@@ -980,7 +961,7 @@ document.addEventListener("DOMContentLoaded", () => {
     voucherHotel.textContent = `${res.hotelName} (${res.hotelLocation})`;
     voucherRoom.textContent = res.roomName;
     voucherDates.textContent = `${res.checkin} to ${res.checkout} (${res.nights} Nights)`;
-    voucherGuests.textContent = `${res.totalGuests} Guests (${res.adults} Adults, ${res.children} Children)`;
+    voucherGuests.textContent = `${res.guests || res.totalGuests} Guest${(res.guests || res.totalGuests) !== 1 ? "s" : ""}`;
     voucherLead.textContent = res.leadGuest.name;
     voucherContact.textContent = `${res.leadGuest.phone} | ${res.leadGuest.email}`;
     voucherPayment.textContent = `${res.paymentMethod} (Prototype)`;
@@ -1094,7 +1075,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <strong>Dates:</strong> ${res.checkin} to ${res.checkout} (${res.nights} Nights)
           </div>
           <div class="col-sm-6">
-            <strong>Guests:</strong> ${res.totalGuests} Guests (${res.adults} Adults, ${res.children} Children)
+            <strong>Guests:</strong> ${res.guests || res.totalGuests} Guest${(res.guests || res.totalGuests) !== 1 ? "s" : ""}
           </div>
           <div class="col-sm-6">
             <strong>Lead Guest:</strong> ${res.leadGuest.name} (${res.leadGuest.phone})
@@ -1167,8 +1148,7 @@ document.addEventListener("DOMContentLoaded", () => {
   syncCheckoutMin();
   stayCheckout.value = state.checkout;
 
-  stayAdults.value = String(state.adults);
-  stayChildren.value = String(state.children);
+  stayGuests.value = String(state.guests);
 
   checkWinterStatus();
   checkCapacityStatus();
