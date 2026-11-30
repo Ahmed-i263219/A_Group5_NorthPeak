@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Starlight Camp under night sky">
+  <defs>
+    <linearGradient id="night7" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#night7)"/>
+  <circle cx="120" cy="80" r="3" fill="#f8fafc"/>
+  <circle cx="240" cy="130" r="2.5" fill="#f8fafc"/>
+  <circle cx="350" cy="60" r="3" fill="#fde68a"/>
+  <circle cx="490" cy="110" r="2" fill="#f8fafc"/>
+  <circle cx="670" cy="145" r="3" fill="#f8fafc"/>
+  <circle cx="720" cy="70" r="2.5" fill="#fde68a"/>
+  <circle cx="590" cy="85" r="28" fill="#fef3c7"/>
+  <circle cx="603" cy="78" r="25" fill="#0f172a"/>
+  <polygon points="0,390 220,210 440,390" fill="#162235"/>
+  <polygon points="360,390 590,190 800,390" fill="#111a2b"/>
+  <rect y="385" width="800" height="135" fill="#0f2922"/>
+  <polygon points="220,425 320,305 420,425" fill="#ea580c"/>
+  <polygon points="320,305 365,425 275,425" fill="#fdba74"/>
+  <circle cx="510" cy="430" r="22" fill="#f97316" opacity="0.45"/>
+  <polygon points="498,438 510,400 522,438" fill="#facc15"/>
+</svg>
